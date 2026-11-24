@@ -2,6 +2,8 @@
 
 현대차·기아(HKMC)의 글로벌 거점과 월별 조사국 사업환경을 3D 지구본 위에서 보는 실무자용 대시보드입니다. 매달 한 나라를 정해 상세 조사하며, 이번 호는 2026년 11월호(미국)입니다.
 
+게시 주소: https://kysshj5919.github.io/hkmc-dashboard/
+
 ## 구성
 
 - 지도: 3D 지구본에 거점 핀 표시, 핀을 누르면 상세 정보 표시
@@ -36,3 +38,7 @@ npm install
 npm run dev      # 개발 서버
 npm run build    # 정적 산출물: dist/public
 ```
+
+## 게시
+
+`npm run build`로 만든 `dist/public`의 내용을 `gh-pages` 브랜치에 올리면 GitHub Pages가 위 주소로 게시합니다.
