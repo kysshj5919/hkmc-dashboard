@@ -7,7 +7,7 @@ export default function EnvPage() {
   const tl = [...TIMELINE].sort((a, b) => a.sort.localeCompare(b.sort));
   const firstFuture = tl.findIndex((t) => t.future);
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 pb-24">
+    <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
       <PageHead title="사업환경" lead="미국에서 자동차 부품 사업을 할 때 영향을 주는 통상, 규제, 인력, 지역 여건을 KOTRA 자료 중심으로 정리했습니다. 각 항목 아래에 내장재 품목에 미치는 영향을 적었습니다." />
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">

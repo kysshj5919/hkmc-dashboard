@@ -20,7 +20,7 @@ export default function ComparePage() {
     { k: "대졸 이상", get: (r) => r.college, val: (r) => parseFloat(r.college) },
   ];
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 pb-24">
+    <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
       <PageHead title="거점 비교" lead="생산 규모, 임금, 지역 여건, 전기요금을 나란히 놓고 봅니다. 우리 공장이 있는 리 카운티와 버츠 카운티도 같은 기준으로 넣었습니다." />
 
       <div className="grid gap-4 lg:grid-cols-2">

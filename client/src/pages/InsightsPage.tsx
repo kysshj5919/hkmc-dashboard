@@ -5,7 +5,7 @@ import { G } from "@/components/glossary";
 
 export default function InsightsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 pb-24">
+    <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
       <PageHead title="시사점" lead="시트커버, 선바이저, 헤드라이닝, 커스터마이징 제품을 만드는 협력사 입장에서 이번 달 조사 내용을 다시 읽었습니다. 본문은 출처가 있는 사실이고, 점검 항목은 그 사실에서 끌어낸 해석입니다." />
       <ol className="grid gap-3 md:grid-cols-2" data-testid="list-insights">
         {INSIGHTS.map((it) => (

@@ -21,7 +21,7 @@ const MAP_NOTES = [
 export default function SourcesPage() {
   const all = Object.values(SOURCES);
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 pb-24">
+    <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
       <PageHead title="출처와 유의사항" lead="이 대시보드의 모든 숫자는 아래 자료에서 가져왔습니다. 자료끼리 값이 다른 항목과 확인하지 못한 항목도 함께 적었습니다." />
 
       <div className="grid gap-4 lg:grid-cols-2">

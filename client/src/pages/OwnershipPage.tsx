@@ -51,7 +51,7 @@ export default function OwnershipPage() {
   const counts = (Object.keys(JV_LABEL) as JvType[]).map((k) => ({ k, n: scoped.filter((e) => e.jv === k).length }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-5 pb-24">
+    <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
       <PageHead title="지분 구조" lead="법인마다 누가 얼마를 갖고 있는지, 현지 기업과 합작한 곳인지 정리했습니다. 미국 생산법인은 모두 그룹 내부 지분이고, 현지 기업과 합작한 완성차 공장은 중국과 베트남에 있습니다." />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-3">

@@ -36,7 +36,7 @@ function Shell() {
   return (
     <div className="flex h-dvh flex-col">
       <header className="z-30 shrink-0 border-b border-border bg-card">
-        <div className="flex flex-wrap items-center gap-x-4 px-4 pt-2.5 lg:flex-nowrap lg:pt-0">
+        <div className="flex flex-wrap items-center gap-x-4 px-4 pt-2.5 lg:flex-nowrap lg:pr-36 lg:pt-0">
           <Link href="/" className="flex items-center gap-2.5 py-1 lg:py-3" data-testid="link-home">
             <Logo />
             <span className="text-[15px] font-semibold leading-tight">HKMC 글로벌 거점 대시보드</span>

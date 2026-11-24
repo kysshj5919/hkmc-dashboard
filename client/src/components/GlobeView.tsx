@@ -12,7 +12,7 @@ export type View = { lat: number; lng: number; altitude: number };
 export type GlobeHandle = { fly: (v: Partial<View>, ms?: number) => void; zoom: (factor: number) => void };
 
 export const VIEWS: Record<string, View> = {
-  world: { lat: 26, lng: -68, altitude: 2.1 },
+  world: { lat: 24, lng: -96, altitude: 2.1 },
   usAll: { lat: 36.5, lng: -97, altitude: 0.78 },
   southeast: { lat: 32.3, lng: -84.6, altitude: 0.135 },
   california: { lat: 34.35, lng: -118.2, altitude: 0.075 },

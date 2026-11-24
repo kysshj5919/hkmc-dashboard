@@ -110,10 +110,13 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
             setOpen(true);
             setTimeout(() => inputRef.current?.focus(), 50);
           }}
-          className="fixed bottom-4 right-4 z-50 flex h-12 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg transition-[filter] hover:brightness-125"
+          aria-label="용어 도우미 열기"
+          className="fixed right-3 top-2 z-50 flex h-9 items-center gap-1.5 rounded-full bg-primary px-3 text-[13px] font-semibold text-primary-foreground shadow-sm transition-[filter] hover:brightness-125 lg:right-4 lg:top-[5px]"
         >
           <BookOpenText className="h-4 w-4" aria-hidden />
-          용어 도우미
+          <span>
+            용어<span className="hidden sm:inline"> 도우미</span>
+          </span>
         </button>
       )}
       {open && (
@@ -121,7 +124,7 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
           role="dialog"
           aria-label="용어 도우미"
           data-testid="panel-glossary"
-          className="fixed bottom-0 right-0 z-50 flex h-[min(620px,88dvh)] w-full flex-col border border-border bg-card shadow-2xl sm:bottom-4 sm:right-4 sm:w-[380px] sm:rounded-lg"
+          className="fixed bottom-0 right-0 z-50 flex h-[min(620px,88dvh)] w-full flex-col border border-border bg-card shadow-2xl sm:bottom-auto sm:right-4 sm:top-12 sm:h-[min(620px,calc(100dvh-64px))] sm:w-[380px] sm:rounded-lg"
         >
           <header className="flex items-center gap-2 border-b border-border px-4 py-3">
             <BookOpenText className="h-4 w-4 text-primary" aria-hidden />

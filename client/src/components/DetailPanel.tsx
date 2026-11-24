@@ -107,7 +107,7 @@ function PinDetail({ pin, onSelect, onClose, onOpenUS }: { pin: Pin; onSelect: (
           </button>
         </div>
       </header>
-      <div className="space-y-5 px-4 pb-24 pt-3">
+      <div className="space-y-5 px-4 pb-8 pt-3">
         <p className="text-[13px] leading-relaxed">
           <G>{pin.summary}</G>
         </p>
@@ -193,7 +193,7 @@ function Overview({ level, onSelect }: { level: Level; onSelect: (id: string) =>
   if (level === "world") {
     const max = Math.max(...PLANTS.map((p) => Math.max(p.capacity, p.actual)));
     return (
-      <div className="space-y-5 px-4 pb-24 pt-4" data-testid="overview-world">
+      <div className="space-y-5 px-4 pb-8 pt-4" data-testid="overview-world">
         <div>
           <h2 className="text-base font-semibold">세계 생산 거점 개요</h2>
           <p className="mt-1 text-[13px] text-muted-foreground">지구본의 핀이나 아래 목록을 누르면 국가별 생산과 지분 정보가 열립니다. 미국은 도시 단위로 들어갈 수 있습니다.</p>
@@ -231,7 +231,7 @@ function Overview({ level, onSelect }: { level: Level; onSelect: (id: string) =>
     );
   }
   return (
-    <div className="space-y-5 px-4 pb-24 pt-4" data-testid="overview-us">
+    <div className="space-y-5 px-4 pb-8 pt-4" data-testid="overview-us">
       <div>
         <h2 className="text-base font-semibold">미국 거점 개요</h2>
         <p className="mt-1 text-[13px] text-muted-foreground">핀을 누르면 그 도시의 생산, 임금, 지역 지표가 열립니다. 우리 공장을 누르면 HKMC 공장까지의 직선거리가 지도에 그려집니다.</p>
