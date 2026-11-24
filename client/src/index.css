@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --button-outline: rgba(0, 0, 0, 0.1);
+  --badge-outline: rgba(0, 0, 0, 0.05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(11, 58, 102, 0.05);
+  --elevate-2: rgba(11, 58, 102, 0.1);
+  --background: 80 8% 96%;
+  --foreground: 209 36% 12%;
+  --border: 90 7% 85%;
+  --card: 0 0% 100%;
+  --card-foreground: 209 36% 12%;
+  --card-border: 90 7% 87%;
+  --sidebar: 80 8% 94%;
+  --sidebar-foreground: 209 36% 12%;
+  --sidebar-border: 90 7% 85%;
+  --sidebar-primary: 209 81% 22%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 209 30% 90%;
+  --sidebar-accent-foreground: 209 36% 12%;
+  --sidebar-ring: 209 81% 22%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 209 36% 12%;
+  --popover-border: 90 7% 85%;
+  --primary: 209 81% 22%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 90 7% 91%;
+  --secondary-foreground: 209 36% 12%;
+  --muted: 90 7% 92%;
+  --muted-foreground: 209 14% 34%;
+  --accent: 209 35% 92%;
+  --accent-foreground: 209 60% 18%;
+  --destructive: 8 76% 38%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 90 6% 70%;
+  --ring: 209 81% 30%;
+  --chart-1: 209 81% 22%;
+  --chart-2: 19 87% 45%;
+  --chart-3: 179 80% 27%;
+  --chart-4: 81 60% 30%;
+  --chart-5: 215 19% 35%;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --radius: 0.5rem;
+  --shadow-2xs: 0 1px 1px rgba(20, 32, 43, 0.04);
+  --shadow-xs: 0 1px 2px rgba(20, 32, 43, 0.05);
+  --shadow-sm: 0 1px 2px rgba(20, 32, 43, 0.06);
+  --shadow: 0 1px 3px rgba(20, 32, 43, 0.08);
+  --shadow-md: 0 4px 10px -2px rgba(20, 32, 43, 0.12);
+  --shadow-lg: 0 10px 24px -6px rgba(20, 32, 43, 0.18);
+  --shadow-xl: 0 16px 36px -8px rgba(20, 32, 43, 0.22);
+  --shadow-2xl: 0 24px 48px -12px rgba(20, 32, 43, 0.28);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --k-plant: #0B3A66;
+  --k-ours: #C9400C;
+  --k-material: #0E7C7B;
+  --k-rd: #55741C;
+  --k-hq: #475569;
+  --k-country: #0B3A66;
+  --warn: #9A5B00;
+  --warn-bg: #FBF1DC;
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-size: 14px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    font-feature-settings: "tnum" 0;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/**
+ * Using the elevate system.
+ * Automatic contrast adjustment.
+ *
+ * <element className="hover-elevate" />
+ * <element className="active-elevate-2" />
+ *
+ * // Using the tailwind utility when a data attribute is "on"
+ * <element className="toggle-elevate data-[state=on]:toggle-elevated" />
+ * // Or manually controlling the toggle state
+ * <element className="toggle-elevate toggle-elevated" />
+ *
+ * Elevation systems have to handle many states.
+ * - not-hovered, vs. hovered vs. active  (three mutually exclusive states)
+ * - toggled or not
+ * - focused or not (this is not handled with these utilities)
+ *
+ * Even without handling focused or not, this is six possible combinations that
+ * need to be distinguished from eachother visually.
+ */
+@layer utilities {
+  /* Hide ugly search cancel button in Chrome until we can style it properly */
+  input[type='search']::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* .no-default-hover-elevate/no-default-active-elevate is an escape hatch so consumers of
+   * buttons/badges can remove the automatic brightness adjustment on interactions
+   * and program their own. */
+  .no-default-hover-elevate {
+  }
+
+  .no-default-active-elevate {
+  }
+
+  /**
+   * Toggleable backgrounds go behind the content. Hoverable/active goes on top.
+   * This way they can stack/compound. Both will overlap the parent's borders!
+   * So borders will be automatically adjusted both on toggle, and hover/active,
+   * and they will be compounded.
+   */
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: -1;
+    /* sits behind content but above backdrop */
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  /* Does not work on elements with overflow:hidden! */
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    /*border-radius: inherit;   match rounded corners */
+    border-radius: inherit;
+    z-index: 999;
+    /* sits in front of content */
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  /* If there's a 1px border, adjust the inset so that it covers that parent's border */
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+}
+
+/* ---------- 지구본 핀 ---------- */
+.pin {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: var(--pin-color, var(--k-plant));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 32, 43, 0.35);
+  transition: box-shadow 160ms ease;
+  padding: 0;
+}
+.pin::before {
+  /* 터치 영역 44px 확보 */
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+}
+.pin svg { width: 15px; height: 15px; pointer-events: none; }
+.pin-ours { width: 32px; height: 32px; border-radius: 8px; }
+.pin-ours svg { width: 17px; height: 17px; }
+.pin-ours::before { border-radius: 10px; }
+.pin:hover { box-shadow: 0 0 0 5px color-mix(in srgb, var(--pin-color) 22%, transparent), 0 2px 8px rgba(20, 32, 43, 0.4); }
+.pin.is-selected { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--pin-color), 0 4px 12px rgba(20, 32, 43, 0.45); }
+.pin.is-dim { opacity: 0.55; }
+.zoom-far .pin:not(.is-selected):not(.pin-ours) { width: 16px; height: 16px; }
+.zoom-far .pin:not(.is-selected):not(.pin-ours) svg { display: none; }
+.zoom-far .pin.pin-ours:not(.is-selected) { width: 20px; height: 20px; border-radius: 6px; }
+.zoom-far .pin.pin-ours:not(.is-selected) svg { width: 11px; height: 11px; }
+.zoom-far .pin:not(.is-selected):not(:hover) .pin-label,
+.zoom-mid .pin:not(.is-selected):not(:hover):not(.pin-ours) .pin-label { display: none; }
+.zoom-far .geo-label.minor, .zoom-far .geo-label.city, .zoom-mid .geo-label.city, .level-world .geo-label { display: none; }
+.pin-focus::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 2px solid var(--k-ours);
+  animation: pin-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pin-pulse {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.pin-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7px);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: #14202B;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 32, 43, 0.16);
+  border-radius: 5px;
+  padding: 4px 6px;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(20, 32, 43, 0.14);
+  font-family: var(--font-sans);
+}
+.pin-label.side-left { left: auto; right: calc(100% + 7px); }
+.pin-label.side-top { left: 50%; top: auto; bottom: calc(100% + 7px); transform: translateX(-50%); }
+.pin-label.side-bottom { left: 50%; top: calc(100% + 7px); transform: translateX(-50%); }
+.pin-label .dist { color: var(--k-ours); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.pin.is-selected .pin-label { border-color: var(--pin-color); }
+.geo-label {
+  font-family: var(--font-sans);
+  pointer-events: none;
+  white-space: nowrap;
+  user-select: none;
+}
+.geo-label.state { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: rgba(20, 32, 43, 0.42); }
+.geo-label.city { font-size: 12px; color: rgba(20, 32, 43, 0.72); display: flex; align-items: center; gap: 4px; }
+.geo-label.city::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: rgba(20, 32, 43, 0.55); }
+.scene-tooltip, .float-tooltip-kap {
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  color: #14202B !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(20, 32, 43, 0.16);
+  border-radius: 6px !important;
+  padding: 5px 8px !important;
+  box-shadow: 0 2px 8px rgba(20, 32, 43, 0.16);
+}
+.float-tooltip-kap:empty { display: none !important; }
+.globe-host:has(.pin:hover) .float-tooltip-kap { display: none !important; }
+
+/* ---------- 공통 ---------- */
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.scroll-y { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.gloss {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, hsl(var(--primary)) 60%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  cursor: help;
+  border-radius: 2px;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+}
+.gloss:hover { background: hsl(var(--accent)); }
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgba(20, 32, 43, 0.28) 0 2px, transparent 2px 6px);
+  background-color: hsl(var(--muted));
+}

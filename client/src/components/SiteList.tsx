@@ -1,0 +1,71 @@
+import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import { KIND_LABEL, US_PINS, WORLD_PINS, type Pin } from "@/data/content";
+import { KindDot } from "@/components/bits";
+import { cn } from "@/lib/utils";
+
+const US_ORDER = ["우리 회사", "조지아", "앨라배마", "루이지애나", "캘리포니아", "미시간"];
+const WORLD_ORDER = ["북미", "아시아태평양", "인도·중동·아프리카", "유럽", "중국", "중남미"];
+
+export function SiteList({ selectedId, onSelect }: { selectedId: string | null; onSelect: (id: string) => void }) {
+  const [q, setQ] = useState("");
+  const groups = useMemo(() => {
+    const k = q.trim().toLowerCase();
+    const match = (p: Pin) => !k || [p.name, p.short, p.place, p.group, KIND_LABEL[p.kind]].some((s) => s.toLowerCase().includes(k));
+    const build = (pins: Pin[], order: string[], prefix: string) =>
+      order.map((g) => ({ title: g === "우리 회사" ? g : `${prefix}${g}`, pins: pins.filter((p) => p.group === g && match(p)) })).filter((g) => g.pins.length);
+    return [...build(US_PINS, US_ORDER, "미국 · "), ...build(WORLD_PINS, WORLD_ORDER, "세계 · ")];
+  }, [q]);
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="border-b border-border p-3">
+        <label htmlFor="site-search" className="sr-only">
+          거점 검색
+        </label>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <input
+            id="site-search"
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="거점·도시·주 검색"
+            data-testid="input-site-search"
+            className="h-11 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          />
+        </div>
+      </div>
+      <nav aria-label="거점 목록" className="scroll-y min-h-0 flex-1 px-2 py-2">
+        {groups.length === 0 && <p className="px-2 py-6 text-center text-[13px] text-muted-foreground">검색 결과가 없습니다. 도시나 주 이름으로 다시 찾아보세요.</p>}
+        {groups.map((g) => (
+          <div key={g.title} className="mb-3">
+            <h3 className="px-2 pb-1 text-xs font-semibold text-muted-foreground">{g.title}</h3>
+            <ul>
+              {g.pins.map((p) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(p.id)}
+                    aria-current={selectedId === p.id ? "true" : undefined}
+                    data-testid={`button-site-${p.id}`}
+                    className={cn(
+                      "flex min-h-11 w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover-elevate",
+                      selectedId === p.id && "bg-accent text-accent-foreground",
+                    )}
+                  >
+                    <KindDot kind={p.kind} size={20} />
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-medium leading-tight">{p.level === "world" ? p.name : p.name.replace(/\s*\(.*\)$/, "")}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{p.level === "world" ? p.summary : p.place.replace(/\s*\(.*\)$/, "")}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+  );
+}

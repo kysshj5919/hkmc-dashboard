@@ -1,0 +1,314 @@
+import { ArrowRight, MapPinned, X } from "lucide-react";
+import { Link } from "wouter";
+import {
+  ALL_PINS, HKMC_PLANT_IDS, KIND_LABEL, PLANTS, REGIONS, REGION_NOTE, UNPINNED, US_PINS, type Pin, type Region,
+} from "@/data/content";
+import { Bullets, Facts, HBar, KIND_COLOR, KindDot, Kpi, SrcLinks } from "@/components/bits";
+import { G } from "@/components/glossary";
+import { fmt, haversineKm } from "@/lib/geo";
+import type { Level } from "@/components/GlobeView";
+
+const POWER_COLOR: Record<string, string> = { 내연기관: "#475569", 하이브리드: "#0E7C7B", 전기차: "#0B3A66", 혼합: "#8A5A00" };
+const COUNTRY_PIN: Record<string, string> = {
+  한국: "C-KR", 인도: "C-IN", 멕시코: "C-MX", 슬로바키아: "C-SK", 체코: "C-CZ", 브라질: "C-BR", 튀르키예: "C-TR", 인도네시아: "C-ID", 베트남: "C-VN", 미국: "C-US",
+};
+const OURS = US_PINS.filter((p) => p.kind === "ours");
+const HKMC = HKMC_PLANT_IDS.map((id) => US_PINS.find((p) => p.id === id)!);
+
+function H({ children }: { children: string }) {
+  return <h3 className="mb-2 text-[13px] font-semibold text-foreground">{children}</h3>;
+}
+
+function Distances({ pin, onSelect }: { pin: Pin; onSelect: (id: string) => void }) {
+  const targets = pin.kind === "ours" ? HKMC : HKMC_PLANT_IDS.includes(pin.id) ? OURS : [];
+  if (!targets.length) return null;
+  const rows = targets.map((t) => ({ t, km: haversineKm(pin, t) })).sort((a, b) => a.km - b.km);
+  const max = Math.max(...rows.map((r) => r.km));
+  return (
+    <section>
+      <H>{pin.kind === "ours" ? "HKMC 공장까지 직선거리" : "우리 공장까지 직선거리"}</H>
+      <ul className="space-y-2">
+        {rows.map(({ t, km }) => (
+          <li key={t.id}>
+            <button type="button" onClick={() => onSelect(t.id)} data-testid={`button-distance-${t.id}`} className="-mx-1.5 block w-[calc(100%+12px)] rounded-md px-1.5 py-1 text-left hover-elevate">
+              <div className="mb-1 flex items-baseline justify-between gap-2 text-[13px]">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <KindDot kind={t.kind} size={16} />
+                  {t.short}
+                </span>
+                <span className="num font-semibold">약 {fmt(Math.round(km))}km</span>
+              </div>
+              <HBar value={km} max={max} color="var(--k-ours)" label={`${t.short}까지 약 ${Math.round(km)}km`} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-muted-foreground">
+        <G max={1}>핀 좌표로 계산한 직선거리입니다. 실제 도로 거리와 운송 시간은 더 길기 때문에 참고용으로만 보세요.</G>
+      </p>
+    </section>
+  );
+}
+
+function RegionBlock({ r }: { r: Region }) {
+  const rows: [string, string, string?][] = [
+    ["인구", `${fmt(r.pop)}명`, `2020년 대비 ${r.popChg}`],
+    ["가구 중위소득", `${fmt(r.income)}달러`],
+    ["중위 월세", `${fmt(r.rent)}달러`],
+    ["주택 중위가격", `${fmt(r.home)}달러`],
+    ["빈곤율", r.poverty],
+    ["평균 통근시간", r.commute],
+    ["대졸 이상 비율", r.college],
+  ];
+  return (
+    <section>
+      <H>{`지역 지표 · ${r.name}`}</H>
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
+        {rows.map(([k, v, n]) => (
+          <div key={k} className="border-b border-border pb-1.5">
+            <dt className="text-xs text-muted-foreground">
+              <G max={1}>{k}</G>
+            </dt>
+            <dd className="num text-[13px] font-medium">
+              {v}
+              {n && <span className="ml-1.5 text-xs font-normal text-muted-foreground">{n}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {REGION_NOTE} <SrcLinks src={r.src} />
+      </p>
+      <Link href="/compare" className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary underline underline-offset-2" data-testid="link-compare-regions">
+        5개 지역 나란히 비교 <ArrowRight className="h-3 w-3" aria-hidden />
+      </Link>
+    </section>
+  );
+}
+
+function PinDetail({ pin, onSelect, onClose, onOpenUS }: { pin: Pin; onSelect: (id: string) => void; onClose: () => void; onOpenUS: () => void }) {
+  const region = REGIONS.find((r) => r.id === pin.regionId);
+  const prodMax = pin.production ? Math.max(...pin.production.flatMap((p) => [p.actual, p.capacity ?? 0])) : 0;
+  return (
+    <article data-testid={`detail-${pin.id}`}>
+      <header className="sticky top-0 z-10 border-b border-border bg-card px-4 pb-3 pt-3">
+        <div className="flex items-start gap-3">
+          <KindDot kind={pin.kind} size={30} />
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-medium" style={{ color: KIND_COLOR[pin.kind] }}>
+              {KIND_LABEL[pin.kind]}
+              <span className="text-muted-foreground"> · {pin.kind === "ours" && pin.state ? pin.state : pin.group}</span>
+            </div>
+            <h2 className="text-base font-semibold leading-snug">{pin.name}</h2>
+            <p className="text-xs text-muted-foreground">{pin.place}</p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="상세 정보 닫기" data-testid="button-close-detail" className="-mr-2 -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-md text-muted-foreground hover-elevate">
+            <X className="h-4 w-4" aria-hidden />
+          </button>
+        </div>
+      </header>
+      <div className="space-y-5 px-4 pb-24 pt-3">
+        <p className="text-[13px] leading-relaxed">
+          <G>{pin.summary}</G>
+        </p>
+        {pin.id === "C-US" && (
+          <button type="button" onClick={onOpenUS} data-testid="button-open-us" className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-primary-foreground hover-elevate active-elevate-2">
+            <MapPinned className="h-4 w-4" aria-hidden /> 미국 도시별 지도 열기
+          </button>
+        )}
+        {pin.kpis && (
+          <div className="grid grid-cols-2 gap-2">
+            {pin.kpis.map((k, i) => (
+              <div key={i} className={pin.kpis!.length % 2 === 1 && i === pin.kpis!.length - 1 ? "col-span-2" : undefined}>
+                <Kpi f={k} testid={`kpi-${pin.id}-${i}`} />
+              </div>
+            ))}
+          </div>
+        )}
+        {pin.production && (
+          <section>
+            <H>연도별 생산</H>
+            <ul className="space-y-2.5">
+              {pin.production.map((p) => (
+                <li key={p.year} className="grid grid-cols-[40px_1fr] items-center gap-x-2 text-[13px]">
+                  <span className="num text-muted-foreground">{p.year}</span>
+                  <div>
+                    <div className="num mb-1 flex flex-wrap justify-between gap-x-2">
+                      <span className="font-semibold">{fmt(p.actual)}대</span>
+                      {p.capacity && (
+                        <span className="text-xs text-muted-foreground">
+                          능력 {fmt(p.capacity)}대 · 가동률 {((p.actual / p.capacity) * 100).toFixed(1)}%
+                        </span>
+                      )}
+                    </div>
+                    <HBar value={p.actual} max={prodMax} color={KIND_COLOR[pin.kind]} marker={p.capacity} label={`${p.year}년 생산 ${fmt(p.actual)}대`} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-muted-foreground">
+              <G max={2}>막대는 생산실적, 세로선은 관리기준 생산능력입니다.</G>
+            </p>
+            {pin.prodNote && (
+              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                <G>{pin.prodNote}</G> <SrcLinks src={pin.prodSrc} />
+              </p>
+            )}
+          </section>
+        )}
+        {pin.models && (
+          <section>
+            <H>생산 모델</H>
+            <ul className="flex flex-wrap gap-1.5">
+              {pin.models.map((m) => (
+                <li key={m.name} className="rounded-md border border-border bg-background px-2.5 py-1.5">
+                  <div className="text-[13px] font-medium leading-tight">{m.name}</div>
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <span className="h-2 w-2 rounded-full" style={{ background: POWER_COLOR[m.power] }} aria-hidden />
+                    {m.brand} · {m.power} · {m.since}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-1.5">
+              <SrcLinks src={pin.modelSrc} />
+            </div>
+          </section>
+        )}
+        <Distances pin={pin} onSelect={onSelect} />
+        {region && <RegionBlock r={region} />}
+        {pin.sections.map((s) => (
+          <section key={s.title}>
+            <H>{s.title}</H>
+            {s.facts && <Facts items={s.facts} />}
+            {s.bullets && <Bullets items={s.bullets} />}
+          </section>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function Overview({ level, onSelect }: { level: Level; onSelect: (id: string) => void }) {
+  if (level === "world") {
+    const max = Math.max(...PLANTS.map((p) => Math.max(p.capacity, p.actual)));
+    return (
+      <div className="space-y-5 px-4 pb-24 pt-4" data-testid="overview-world">
+        <div>
+          <h2 className="text-base font-semibold">세계 생산 거점 개요</h2>
+          <p className="mt-1 text-[13px] text-muted-foreground">지구본의 핀이나 아래 목록을 누르면 국가별 생산과 지분 정보가 열립니다. 미국은 도시 단위로 들어갈 수 있습니다.</p>
+        </div>
+        <section>
+          <H>2025년 생산 거점 14곳</H>
+          <ul className="space-y-1">
+            {PLANTS.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(p.us ? p.id : COUNTRY_PIN[p.country])}
+                  data-testid={`button-plant-${p.id}`}
+                  className="-mx-1.5 block w-[calc(100%+12px)] rounded-md px-1.5 py-1.5 text-left hover-elevate"
+                >
+                  <div className="mb-1 flex items-baseline justify-between gap-2 text-[13px]">
+                    <span className="min-w-0 truncate">
+                      <span className="font-medium">{p.country}</span> <span className="text-muted-foreground">{p.entity}</span>
+                    </span>
+                    <span className="num shrink-0">
+                      <span className="font-semibold">{fmt(p.actual)}대</span> <span className="text-xs text-muted-foreground">{p.util.toFixed(1)}%</span>
+                    </span>
+                  </div>
+                  <HBar value={p.actual} max={max} color={p.us ? "var(--k-ours)" : "var(--k-plant)"} marker={p.capacity} label={`${p.entity} 생산 ${fmt(p.actual)}대, 가동률 ${p.util}%`} />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <G>막대는 생산실적, 세로선은 관리기준 생산능력, 오른쪽 숫자는 가동률입니다. 주황색은 미국 공장입니다. 중국 합작 공장과 싱가포르는 연결 생산실적에 들어가지 않아 목록에 없습니다.</G>{" "}
+            <SrcLinks src={["HMC_AR", "KIA_AR"]} />
+          </p>
+        </section>
+      </div>
+    );
+  }
+  return (
+    <div className="space-y-5 px-4 pb-24 pt-4" data-testid="overview-us">
+      <div>
+        <h2 className="text-base font-semibold">미국 거점 개요</h2>
+        <p className="mt-1 text-[13px] text-muted-foreground">핀을 누르면 그 도시의 생산, 임금, 지역 지표가 열립니다. 우리 공장을 누르면 HKMC 공장까지의 직선거리가 지도에 그려집니다.</p>
+      </div>
+      <section>
+        <H>우리 공장 ↔ HKMC 공장 직선거리</H>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[13px]">
+            <thead>
+              <tr className="border-b border-border text-xs text-muted-foreground">
+                <th className="py-1.5 pr-2 text-left font-medium">우리 공장</th>
+                {HKMC.map((h) => (
+                  <th key={h.id} className="px-1 py-1.5 text-right font-medium">
+                    {h.short}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {OURS.map((o) => (
+                <tr key={o.id} className="border-b border-border">
+                  <th className="py-2 pr-2 text-left font-medium">
+                    <button type="button" className="underline decoration-dotted underline-offset-2" onClick={() => onSelect(o.id)} data-testid={`button-matrix-${o.id}`}>
+                      {o.short}
+                    </button>
+                  </th>
+                  {HKMC.map((h) => (
+                    <td key={h.id} className="num px-1 py-2 text-right">
+                      약 {fmt(Math.round(haversineKm(o, h)))}km
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">핀 좌표로 계산한 값이며 도로 거리가 아닙니다.</p>
+      </section>
+      <section>
+        <H>완성차 공장 3곳 (2025년)</H>
+        <ul className="space-y-1">
+          {HKMC.map((h) => {
+            const p = PLANTS.find((x) => x.id === h.id)!;
+            return (
+              <li key={h.id}>
+                <button type="button" onClick={() => onSelect(h.id)} data-testid={`button-usplant-${h.id}`} className="-mx-1.5 block w-[calc(100%+12px)] rounded-md px-1.5 py-1.5 text-left hover-elevate">
+                  <div className="mb-1 flex items-baseline justify-between gap-2 text-[13px]">
+                    <span className="font-medium">{h.short}</span>
+                    <span className="num">
+                      <span className="font-semibold">{fmt(p.actual)}대</span> <span className="text-xs text-muted-foreground">가동률 {p.util.toFixed(1)}%</span>
+                    </span>
+                  </div>
+                  <HBar value={p.actual} max={370000} marker={p.capacity} label={`${h.short} 생산 ${fmt(p.actual)}대`} />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-2 text-xs text-muted-foreground">
+          <G max={2}>세로선은 관리기준 생산능력입니다.</G> <SrcLinks src={["HMC_AR", "KIA_AR"]} />
+        </p>
+      </section>
+      <section>
+        <H>핀이 없는 거점</H>
+        <ul className="space-y-1.5 text-[13px]">
+          {UNPINNED.map((u) => (
+            <li key={u.name}>
+              <span className="font-medium">{u.name}</span> <span className="text-muted-foreground">{u.note}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+export function DetailPanel({ level, selectedId, onSelect, onClose, onOpenUS }: { level: Level; selectedId: string | null; onSelect: (id: string) => void; onClose: () => void; onOpenUS: () => void }) {
+  const pin = ALL_PINS.find((p) => p.id === selectedId);
+  return pin ? <PinDetail key={pin.id} pin={pin} onSelect={onSelect} onClose={onClose} onOpenUS={onOpenUS} /> : <Overview level={level} onSelect={onSelect} />;
+}

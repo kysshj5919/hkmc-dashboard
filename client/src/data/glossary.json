@@ -1,0 +1,859 @@
+[
+ {
+  "term": "HKMC",
+  "aliases": [
+   "HMG",
+   "현대차·기아"
+  ],
+  "category": "회사와 조직",
+  "meaning": "현대자동차와 기아를 함께 부르는 말",
+  "example": "우리 회사의 고객사"
+ },
+ {
+  "term": "1차 협력사",
+  "aliases": [
+   "티어1",
+   "Tier 1"
+  ],
+  "category": "회사와 조직",
+  "meaning": "완성차 회사에 부품을 직접 납품하는 회사",
+  "example": "우리 회사의 위치"
+ },
+ {
+  "term": "2차 협력사",
+  "aliases": [
+   "티어2",
+   "Tier 2"
+  ],
+  "category": "회사와 조직",
+  "meaning": "1차 협력사에 부품이나 소재를 납품하는 회사",
+  "example": "1차 협력사의 공급처"
+ },
+ {
+  "term": "OEM",
+  "aliases": [
+   "완성차 업체"
+  ],
+  "category": "회사와 조직",
+  "meaning": "자기 브랜드로 완성된 차를 만드는 회사",
+  "example": "현대차, 기아, GM"
+ },
+ {
+  "term": "법인",
+  "aliases": [
+   "현지법인"
+  ],
+  "category": "회사와 조직",
+  "meaning": "그 나라 법에 따라 따로 세운 회사",
+  "example": "HMMA는 앨라배마 공장을 운영하는 법인"
+ },
+ {
+  "term": "판매법인",
+  "aliases": [],
+  "category": "회사와 조직",
+  "meaning": "그 나라에서 차를 수입·판매하는 회사. 공장은 없다",
+  "example": "HMA, Kia America"
+ },
+ {
+  "term": "생산법인",
+  "aliases": [],
+  "category": "회사와 조직",
+  "meaning": "공장을 운영하며 차를 만드는 회사",
+  "example": "HMMA, HMGMA, Kia Georgia"
+ },
+ {
+  "term": "지주사",
+  "aliases": [
+   "지주회사"
+  ],
+  "category": "회사와 조직",
+  "meaning": "다른 회사의 주식을 갖고 관리하는 것이 주된 일인 회사",
+  "example": "HMG Global은 신사업 투자를 관리"
+ },
+ {
+  "term": "지역본부",
+  "aliases": [
+   "권역본부"
+  ],
+  "category": "회사와 조직",
+  "meaning": "여러 나라를 묶어 관리하는 본부",
+  "example": "북미 본부(HMNA)"
+ },
+ {
+  "term": "HMNA",
+  "aliases": [
+   "Hyundai Motor North America"
+  ],
+  "category": "회사와 조직",
+  "meaning": "현대차의 북미 지역본부",
+  "example": "캘리포니아 파운틴밸리"
+ },
+ {
+  "term": "HMA",
+  "aliases": [
+   "Hyundai Motor America"
+  ],
+  "category": "회사와 조직",
+  "meaning": "현대차 미국 판매법인",
+  "example": "HMMA 지분 100%를 가진 회사"
+ },
+ {
+  "term": "HMMA",
+  "aliases": [
+   "현대 앨라배마 공장"
+  ],
+  "category": "회사와 조직",
+  "meaning": "앨라배마 몽고메리에 있는 현대차 공장 법인",
+  "example": "투싼, 싼타페 생산"
+ },
+ {
+  "term": "HMGMA",
+  "aliases": [
+   "메타플랜트"
+  ],
+  "category": "회사와 조직",
+  "meaning": "조지아 엘라벨에 있는 현대차그룹 신공장 법인",
+  "example": "아이오닉 5·9, 스포티지 하이브리드"
+ },
+ {
+  "term": "메타플랜트",
+  "aliases": [
+   "Metaplant"
+  ],
+  "category": "회사와 조직",
+  "meaning": "현대차그룹이 자동화·로봇 기술을 넣어 지은 신형 공장을 부르는 이름",
+  "example": "HMGMA"
+ },
+ {
+  "term": "HATCI",
+  "aliases": [
+   "미국기술연구소"
+  ],
+  "category": "회사와 조직",
+  "meaning": "현대차·기아의 미국 연구개발 법인",
+  "example": "미시간 본부, 캘리포니아 시험장"
+ },
+ {
+  "term": "HL-GA",
+  "aliases": [
+   "HL-GA Battery"
+  ],
+  "category": "회사와 조직",
+  "meaning": "현대차그룹과 LG에너지솔루션이 만든 배터리 회사",
+  "example": "메타플랜트 부지 안"
+ },
+ {
+  "term": "HPLS",
+  "aliases": [
+   "현대-포스코 루이지애나 스틸"
+  ],
+  "category": "회사와 조직",
+  "meaning": "루이지애나에 짓는 제철소 법인",
+  "example": "2029년 양산 목표"
+ },
+ {
+  "term": "계열사",
+  "aliases": [
+   "그룹사"
+  ],
+  "category": "회사와 조직",
+  "meaning": "같은 그룹에 속한 회사",
+  "example": "현대모비스, 현대글로비스"
+ },
+ {
+  "term": "지분율",
+  "aliases": [
+   "지분"
+  ],
+  "category": "지분과 회계",
+  "meaning": "회사 주식 중 한 주주가 가진 비율. 높을수록 결정권이 크다",
+  "example": "현대차는 HMGMA의 60%"
+ },
+ {
+  "term": "합작법인",
+  "aliases": [
+   "JV",
+   "조인트벤처"
+  ],
+  "category": "지분과 회계",
+  "meaning": "둘 이상의 회사가 돈을 나눠 내고 함께 세운 회사",
+  "example": "HL-GA는 50:50 합작"
+ },
+ {
+  "term": "종속기업",
+  "aliases": [
+   "자회사"
+  ],
+  "category": "지분과 회계",
+  "meaning": "모회사가 지배하는 회사. 실적이 모회사 실적에 전부 합쳐진다",
+  "example": "HMMA는 현대차의 종속기업"
+ },
+ {
+  "term": "관계기업",
+  "aliases": [],
+  "category": "지분과 회계",
+  "meaning": "지배하지는 않지만 영향력을 가진 회사. 지분만큼만 이익을 반영한다",
+  "example": "기아에게 HMGMA(40%)"
+ },
+ {
+  "term": "공동기업",
+  "aliases": [],
+  "category": "지분과 회계",
+  "meaning": "상대방과 함께 지배하는 합작 회사",
+  "example": "북경현대(50%)"
+ },
+ {
+  "term": "연결",
+  "aliases": [
+   "연결 실적"
+  ],
+  "category": "지분과 회계",
+  "meaning": "모회사와 종속기업의 실적을 하나로 합친 것",
+  "example": "중국 합작공장은 연결 생산실적에서 제외"
+ },
+ {
+  "term": "사업보고서",
+  "aliases": [
+   "연차보고서"
+  ],
+  "category": "지분과 회계",
+  "meaning": "상장사가 매년 금융당국에 내는 공식 보고서",
+  "example": "지분율·생산실적의 출처"
+ },
+ {
+  "term": "자사주 소각",
+  "aliases": [],
+  "category": "지분과 회계",
+  "meaning": "회사가 자기 주식을 사서 없애는 것. 남은 주주의 지분율이 올라간다",
+  "example": "현대차의 기아 지분 34.53%→35.17%"
+ },
+ {
+  "term": "생산능력",
+  "aliases": [
+   "캐파",
+   "CAPA"
+  ],
+  "category": "생산",
+  "meaning": "공장이 1년에 만들 수 있는 차의 수",
+  "example": "HMMA 360,000대"
+ },
+ {
+  "term": "관리기준 생산능력",
+  "aliases": [],
+  "category": "생산",
+  "meaning": "회사가 표준 근무시간과 설비 속도로 계산한 능력. 사업보고서에 쓰는 값",
+  "example": "HMGMA 2025년 100,000대"
+ },
+ {
+  "term": "설계능력",
+  "aliases": [
+   "설계 캐파"
+  ],
+  "category": "생산",
+  "meaning": "공장을 지을 때 목표로 한 최대 생산 규모",
+  "example": "HMGMA 1단계 30만 대"
+ },
+ {
+  "term": "생산실적",
+  "aliases": [],
+  "category": "생산",
+  "meaning": "실제로 만든 차의 수",
+  "example": "HMGMA 2025년 65,320대"
+ },
+ {
+  "term": "가동률",
+  "aliases": [],
+  "category": "생산",
+  "meaning": "생산능력 대비 실제 생산 비율. 100%를 넘으면 특근·잔업을 했다는 뜻",
+  "example": "Kia Georgia 102.3%"
+ },
+ {
+  "term": "UPH",
+  "aliases": [
+   "시간당 생산대수"
+  ],
+  "category": "생산",
+  "meaning": "1시간에 만드는 차의 수",
+  "example": "생산능력 계산식에 사용"
+ },
+ {
+  "term": "교대",
+  "aliases": [
+   "2교대",
+   "3교대"
+  ],
+  "category": "생산",
+  "meaning": "하루를 몇 개 조로 나눠 공장을 돌리는지",
+  "example": "HMMA는 3교대"
+ },
+ {
+  "term": "증설",
+  "aliases": [],
+  "category": "생산",
+  "meaning": "공장의 생산능력을 늘리는 공사",
+  "example": "HMGMA 2단계 +20만 대"
+ },
+ {
+  "term": "양산",
+  "aliases": [
+   "SOP"
+  ],
+  "category": "생산",
+  "meaning": "시험 생산을 끝내고 판매용으로 대량 생산하는 것",
+  "example": "2024-10 아이오닉 5 양산"
+ },
+ {
+  "term": "서열 공급",
+  "aliases": [
+   "JIS"
+  ],
+  "category": "생산",
+  "meaning": "조립 순서에 맞춰 부품을 순서대로 납품하는 방식",
+  "example": "현대차그룹의 협력사 평가 항목"
+ },
+ {
+  "term": "모듈",
+  "aliases": [],
+  "category": "생산",
+  "meaning": "여러 부품을 미리 조립한 큰 덩어리",
+  "example": "콕핏 모듈, 섀시 모듈"
+ },
+ {
+  "term": "PE 시스템",
+  "aliases": [
+   "전기 구동 시스템"
+  ],
+  "category": "생산",
+  "meaning": "전기차에서 엔진·변속기 역할을 하는 모터·인버터·감속기 묶음",
+  "example": "현대모비스가 메타플랜트에 공급"
+ },
+ {
+  "term": "CKD",
+  "aliases": [
+   "반조립"
+  ],
+  "category": "생산",
+  "meaning": "부품 상태로 수출해 현지에서 조립하는 방식",
+  "example": "2030년까지 CKD 거점 25만 대 증설"
+ },
+ {
+  "term": "메가사이트",
+  "aliases": [],
+  "category": "생산",
+  "meaning": "대형 공장 유치를 위해 주정부가 미리 준비한 넓은 산업 부지",
+  "example": "브라이언 카운티 2,906에이커"
+ },
+ {
+  "term": "스틸서비스센터",
+  "aliases": [
+   "SSC"
+  ],
+  "category": "생산",
+  "meaning": "철강 코일을 부품 공장이 쓰기 좋게 자르고 가공하는 곳",
+  "example": "현대제철 조지아 SSC"
+ },
+ {
+  "term": "전기로",
+  "aliases": [
+   "EAF"
+  ],
+  "category": "생산",
+  "meaning": "고철 등을 전기로 녹여 철을 만드는 설비. 고로보다 탄소 배출이 적다",
+  "example": "루이지애나 제철소"
+ },
+ {
+  "term": "GWh",
+  "aliases": [
+   "기가와트시"
+  ],
+  "category": "생산",
+  "meaning": "배터리 공장 규모를 재는 단위. 1GWh는 전기차 약 1만 2천 대분(84kWh 기준)",
+  "example": "HL-GA 30GWh"
+ },
+ {
+  "term": "ICE",
+  "aliases": [
+   "내연기관차"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "휘발유·경유 엔진으로 달리는 차",
+  "example": "2025년 미국 시장의 74.2%"
+ },
+ {
+  "term": "HEV",
+  "aliases": [
+   "하이브리드"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "엔진과 전기모터를 함께 쓰는 차. 충전하지 않는다",
+  "example": "스포티지 하이브리드"
+ },
+ {
+  "term": "PHEV",
+  "aliases": [
+   "플러그인 하이브리드"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "충전도 할 수 있는 하이브리드",
+  "example": ""
+ },
+ {
+  "term": "EV",
+  "aliases": [
+   "BEV",
+   "전기차"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "배터리와 모터로만 달리는 차",
+  "example": "아이오닉 5, EV9"
+ },
+ {
+  "term": "EREV",
+  "aliases": [
+   "주행거리 연장형 전기차"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "모터로 달리되, 엔진이 발전기처럼 배터리를 충전해 주는 전기차",
+  "example": "싼타페 EREV(앨라배마 생산 예정)"
+ },
+ {
+  "term": "파워트레인",
+  "aliases": [
+   "동력계"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "차를 움직이는 힘을 만들고 전달하는 장치 묶음",
+  "example": "엔진, 모터, 변속기"
+ },
+ {
+  "term": "멀티 파워트레인",
+  "aliases": [],
+  "category": "차량과 동력원",
+  "meaning": "내연기관·하이브리드·전기차를 함께 만드는 전략",
+  "example": "미국 완성차의 최근 방향"
+ },
+ {
+  "term": "SDV",
+  "aliases": [
+   "소프트웨어 중심 차량"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "기능을 소프트웨어로 바꾸고 추가할 수 있는 차",
+  "example": "부품의 무선 업데이트 대응 요구"
+ },
+ {
+  "term": "로보택시",
+  "aliases": [],
+  "category": "차량과 동력원",
+  "meaning": "운전자 없이 달리는 자율주행 택시",
+  "example": "웨이모용 아이오닉 5"
+ },
+ {
+  "term": "휴머노이드",
+  "aliases": [
+   "인간형 로봇"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "사람처럼 두 팔과 두 다리로 일하는 로봇",
+  "example": "보스턴 다이내믹스 아틀라스"
+ },
+ {
+  "term": "관세",
+  "aliases": [],
+  "category": "통상과 세제",
+  "meaning": "수입품에 붙이는 세금",
+  "example": "한국산 자동차·부품 15%"
+ },
+ {
+  "term": "무역확장법 232조",
+  "aliases": [
+   "232조"
+  ],
+  "category": "통상과 세제",
+  "meaning": "국가 안보를 이유로 수입품에 추가 관세를 매길 수 있게 한 미국 법 조항",
+  "example": "자동차·부품 25%"
+ },
+ {
+  "term": "상호관세",
+  "aliases": [],
+  "category": "통상과 세제",
+  "meaning": "미국이 나라별로 매긴 추가 관세",
+  "example": "한국 15%"
+ },
+ {
+  "term": "USMCA",
+  "aliases": [
+   "미국·멕시코·캐나다 협정"
+  ],
+  "category": "통상과 세제",
+  "meaning": "북미 3개국의 자유무역협정. 조건을 맞추면 관세가 없다",
+  "example": "2026년 7월 공동검토"
+ },
+ {
+  "term": "원산지 규정",
+  "aliases": [],
+  "category": "통상과 세제",
+  "meaning": "어느 나라 제품으로 볼지 정하는 기준",
+  "example": "USMCA 무관세 조건"
+ },
+ {
+  "term": "역내가치비율",
+  "aliases": [
+   "RVC"
+  ],
+  "category": "통상과 세제",
+  "meaning": "차 가격 중 협정 지역 안에서 만든 가치의 비율",
+  "example": "승용차 75%"
+ },
+ {
+  "term": "한미 FTA",
+  "aliases": [
+   "KORUS"
+  ],
+  "category": "통상과 세제",
+  "meaning": "한국과 미국의 자유무역협정",
+  "example": "관세 15% 적용 조건과 연결"
+ },
+ {
+  "term": "MFN 관세",
+  "aliases": [
+   "최혜국 관세"
+  ],
+  "category": "통상과 세제",
+  "meaning": "특별한 협정이 없을 때 적용하는 기본 관세율",
+  "example": "픽업트럭 25%"
+ },
+ {
+  "term": "FTZ",
+  "aliases": [
+   "외국무역지대"
+  ],
+  "category": "통상과 세제",
+  "meaning": "미국 안에 있지만 통관 전으로 취급해 관세를 미루는 구역",
+  "example": "재수출 물량에 활용"
+ },
+ {
+  "term": "현지화율",
+  "aliases": [
+   "현지 조달 비중"
+  ],
+  "category": "통상과 세제",
+  "meaning": "부품을 현지에서 사는 비율",
+  "example": "북미 60%→80% 목표"
+ },
+ {
+  "term": "IRA",
+  "aliases": [
+   "인플레이션감축법"
+  ],
+  "category": "통상과 세제",
+  "meaning": "전기차·배터리 등에 세금 혜택을 준 2022년 미국 법",
+  "example": "배터리 투자의 배경"
+ },
+ {
+  "term": "OBBBA",
+  "aliases": [
+   "하나의 크고 아름다운 법"
+  ],
+  "category": "통상과 세제",
+  "meaning": "2025년 제정된 미국 세제·지출 법. 청정에너지 혜택을 줄였다",
+  "example": "전기차 구매 세액공제 조정"
+ },
+ {
+  "term": "45X",
+  "aliases": [
+   "첨단제조 생산 세액공제"
+  ],
+  "category": "통상과 세제",
+  "meaning": "미국에서 배터리 등을 만들면 생산량만큼 세금을 깎아주는 제도",
+  "example": "셀 1kWh당 35달러"
+ },
+ {
+  "term": "FEOC",
+  "aliases": [
+   "우려 외국 단체"
+  ],
+  "category": "통상과 세제",
+  "meaning": "중국 등 우려 국가와 관련된 기업. 관련 부품을 쓰면 세금 혜택을 못 받는다",
+  "example": "배터리 공급망 요건"
+ },
+ {
+  "term": "CAFE",
+  "aliases": [
+   "기업평균연비"
+  ],
+  "category": "통상과 세제",
+  "meaning": "한 회사가 판 차 전체의 평균 연비 규제",
+  "example": "2031년 목표 34.5마일로 완화안"
+ },
+ {
+  "term": "세액공제",
+  "aliases": [
+   "택스 크레딧"
+  ],
+  "category": "통상과 세제",
+  "meaning": "내야 할 세금에서 일정 금액을 빼주는 것",
+  "example": "조지아 일자리 세액공제"
+ },
+ {
+  "term": "인센티브",
+  "aliases": [
+   "투자 유치 혜택"
+  ],
+  "category": "통상과 세제",
+  "meaning": "주정부가 기업 유치를 위해 주는 세금 감면·보조·교육 지원",
+  "example": "조지아 퀵스타트"
+ },
+ {
+  "term": "기본시급",
+  "aliases": [
+   "베이스 페이"
+  ],
+  "category": "노동과 지역",
+  "meaning": "수당을 빼고 시간당 받는 기본 임금",
+  "example": "HMGMA 24.18달러"
+ },
+ {
+  "term": "교대수당",
+  "aliases": [
+   "시프트 프리미엄"
+  ],
+  "category": "노동과 지역",
+  "meaning": "야간 등 특정 근무조에 더 주는 돈",
+  "example": "기아 조지아 2교대 +2.00달러"
+ },
+ {
+  "term": "최저임금",
+  "aliases": [],
+  "category": "노동과 지역",
+  "meaning": "법으로 정한 임금 하한선",
+  "example": "연방 7.25달러"
+ },
+ {
+  "term": "중위소득",
+  "aliases": [
+   "중위값"
+  ],
+  "category": "노동과 지역",
+  "meaning": "소득 순으로 줄 세웠을 때 한가운데 가구의 소득",
+  "example": "브라이언 카운티 103,408달러"
+ },
+ {
+  "term": "MSA",
+  "aliases": [
+   "대도시 통계권역"
+  ],
+  "category": "노동과 지역",
+  "meaning": "중심 도시와 주변 통근 지역을 묶은 통계 단위",
+  "example": "서배너 권역, 몽고메리 권역"
+ },
+ {
+  "term": "카운티",
+  "aliases": [
+   "군"
+  ],
+  "category": "노동과 지역",
+  "meaning": "주 아래의 행정 단위. 루이지애나에서는 패리시라고 부른다",
+  "example": "브라이언 카운티"
+ },
+ {
+  "term": "입지계수",
+  "aliases": [
+   "LQ"
+  ],
+  "category": "노동과 지역",
+  "meaning": "그 지역에 특정 직업이 전국 평균보다 몇 배 몰려 있는지",
+  "example": "몽고메리 조립원 4.96배"
+ },
+ {
+  "term": "퀵스타트",
+  "aliases": [
+   "Georgia Quick Start"
+  ],
+  "category": "노동과 지역",
+  "meaning": "조지아주가 기업 맞춤형으로 무료 직원 교육을 해주는 제도",
+  "example": "현대 모빌리티 교육센터"
+ },
+ {
+  "term": "AIDT",
+  "aliases": [],
+  "category": "노동과 지역",
+  "meaning": "앨라배마주의 인력 채용·교육 지원 기관",
+  "example": "HMMA 인력 양성"
+ },
+ {
+  "term": "H-1B",
+  "aliases": [
+   "전문직 취업비자"
+  ],
+  "category": "노동과 지역",
+  "meaning": "미국 회사가 외국 전문 인력을 고용할 때 쓰는 비자",
+  "example": "신규 발급 수수료 약 10만 달러"
+ },
+ {
+  "term": "B-1",
+  "aliases": [
+   "단기상용 비자"
+  ],
+  "category": "노동과 지역",
+  "meaning": "회의·상담 등 단기 출장용 비자. 현장 작업은 할 수 없다",
+  "example": "출장 인력 활동 범위 점검"
+ },
+ {
+  "term": "ESTA",
+  "aliases": [
+   "전자여행허가"
+  ],
+  "category": "노동과 지역",
+  "meaning": "비자 없이 90일까지 미국을 방문하는 사전 허가",
+  "example": "B-1과 같은 활동 제한"
+ },
+ {
+  "term": "리쇼어링",
+  "aliases": [],
+  "category": "노동과 지역",
+  "meaning": "해외로 나간 공장을 본국으로 되돌리는 것",
+  "example": "미국 제조업 정책 방향"
+ },
+ {
+  "term": "로로선",
+  "aliases": [
+   "RoRo",
+   "자동차 운반선"
+  ],
+  "category": "노동과 지역",
+  "meaning": "차가 스스로 굴러서 타고 내리는 배",
+  "example": "브런즈윅항"
+ },
+ {
+  "term": "TEU",
+  "aliases": [],
+  "category": "노동과 지역",
+  "meaning": "20피트 컨테이너 1개를 뜻하는 물동량 단위",
+  "example": "서배너항 물동량"
+ },
+ {
+  "term": "시트커버",
+  "aliases": [
+   "Seat Cover",
+   "시트 커버"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "차량 시트의 겉면을 덮는 가죽·인조가죽·직물 외피. 원단을 자르고 꿰매서 만든다",
+  "example": "우리 회사 품목"
+ },
+ {
+  "term": "선바이저",
+  "aliases": [
+   "Sun Visor",
+   "햇빛가리개"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "운전석과 조수석 위쪽에 달린 햇빛 가리개",
+  "example": "우리 회사 품목"
+ },
+ {
+  "term": "헤드라이닝",
+  "aliases": [
+   "Headlining",
+   "헤드라이너",
+   "천장재"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "차량 실내 천장을 덮는 내장재",
+  "example": "우리 회사 품목"
+ },
+ {
+  "term": "커스터마이징 제품",
+  "aliases": [
+   "Customizing",
+   "커스터마이징"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "카고 스크린, 매트처럼 차종별로 맞춰 만드는 선택형 내장 용품",
+  "example": "우리 회사 품목"
+ },
+ {
+  "term": "카고 스크린",
+  "aliases": [
+   "Cargo Screen",
+   "러기지 스크린"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "트렁크 짐칸을 가리는 덮개",
+  "example": "커스터마이징 제품의 예"
+ },
+ {
+  "term": "내장재",
+  "aliases": [
+   "인테리어 트림",
+   "내장 부품"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "차량 실내에 들어가는 마감 부품을 통틀어 부르는 말",
+  "example": "시트커버, 헤드라이닝, 선바이저"
+ },
+ {
+  "term": "봉제",
+  "aliases": [
+   "재봉"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "잘라 놓은 원단을 실로 꿰매 형태를 만드는 공정. 사람 손이 많이 가서 인건비 영향이 크다",
+  "example": "시트커버 제조 공정"
+ },
+ {
+  "term": "재단",
+  "aliases": [
+   "커팅"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "원단이나 가죽을 도면대로 잘라내는 공정",
+  "example": "시트커버 제조 공정"
+ },
+ {
+  "term": "VPC",
+  "aliases": [
+   "차량출고센터"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "완성된 차를 판매점으로 보내기 전에 점검하고 용품을 다는 시설",
+  "example": "메타플랜트 부지 안에 현대글로비스가 운영"
+ },
+ {
+  "term": "통합물류센터",
+  "aliases": [
+   "CC",
+   "Consolidation Center"
+  ],
+  "category": "내장 부품과 납품",
+  "meaning": "여러 협력사의 부품을 모았다가 공장 라인 순서에 맞춰 보내는 물류 시설",
+  "example": "메타플랜트 부지 안에 현대글로비스가 운영"
+ },
+ {
+  "term": "직선거리",
+  "aliases": [],
+  "category": "내장 부품과 납품",
+  "meaning": "두 지점을 지도에서 곧게 이은 거리. 실제 도로로 가는 거리보다 짧다",
+  "example": "우리 공장과 HKMC 공장 사이 거리"
+ },
+ {
+  "term": "연식",
+  "aliases": [
+   "모델이어",
+   "MY"
+  ],
+  "category": "차량과 동력원",
+  "meaning": "자동차 모델에 붙는 연도 표시. 실제 생산 연도보다 한 해 앞서기도 한다",
+  "example": "2027년형 텔루라이드"
+ },
+ {
+  "term": "패리시",
+  "aliases": [
+   "Parish"
+  ],
+  "category": "노동과 지역",
+  "meaning": "루이지애나주에서 카운티에 해당하는 행정구역",
+  "example": "어센션 패리시"
+ }
+]
