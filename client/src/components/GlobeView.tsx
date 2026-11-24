@@ -4,7 +4,7 @@ import Globe, { type GlobeInstance } from "globe.gl";
 import { AmbientLight, DirectionalLight } from "three";
 import { BatteryCharging, Building2, Factory, FlaskConical, Globe2, Star } from "lucide-react";
 import geo from "@/data/geo.json";
-import { ALL_PINS, HKMC_PLANT_IDS, US_PINS, WORLD_PINS, type Pin, type PinKind } from "@/data/content";
+import { ALL_PINS, HKMC_PLANT_IDS, SITE_COUNTRIES, US_PINS, WORLD_PINS, WORLD_SITE_PINS, type Pin, type PinKind } from "@/data/content";
 import { haversineKm } from "@/lib/geo";
 
 export type Level = "world" | "us";
@@ -32,6 +32,9 @@ const COUNTRY_PIN: Record<string, string> = {
   "410": "C-KR", "356": "C-IN", "156": "C-CN", "484": "C-MX", "703": "C-SK", "203": "C-CZ", "792": "C-TR",
   "076": "C-BR", "704": "C-VN", "360": "C-ID", "682": "C-SA", "398": "C-KZ",
 };
+// 국가 핀은 없지만 본부·연구개발 핀이 있는 국가
+const SITE_COUNTRY = Object.fromEntries(SITE_COUNTRIES.map((c) => [c.iso, c]));
+const siteCount = (name: string) => WORLD_SITE_PINS.filter((p) => p.country === name).length;
 const STATE_KO: Record<string, string> = { "13": "조지아", "01": "앨라배마", "22": "루이지애나", "06": "캘리포니아", "26": "미시간" };
 const COUNTY_INFO: Record<string, { label: string; kind: PinKind; region?: string }> = {
   "13029": { label: "브라이언 카운티 · 메타플랜트", kind: "plant", region: "bryan" },
@@ -42,11 +45,17 @@ const COUNTY_INFO: Record<string, { label: string; kind: PinKind; region?: strin
   "22005": { label: "어센션 패리시 · 루이지애나 제철소", kind: "material" },
 };
 const LABEL_SIDE: Record<string, string> = {
-  "C-CZ": "side-left", "C-CN": "side-left", "C-VN": "side-left", "C-SG": "side-left", "C-TR": "side-bottom", "C-MX": "side-left",
+  "C-CZ": "side-top", "C-CN": "side-left", "C-VN": "side-left", "C-SG": "side-left", "C-TR": "side-bottom", "C-MX": "side-left",
+  "HQ-KR-SEOUL": "side-top", "RD-KR-NAMYANG": "side-left",
+  "HQ-DE-FRANKFURT": "side-top", "RD-DE-RUSSELSHEIM": "side-bottom", "RD-DE-NURBURG": "side-left",
+  "HQ-CN-BEIJING": "side-bottom", "RD-CN-CHENGDU": "side-left", "RD-CN-SHANGHAI": "side-bottom", "RD-CN-YANTAI": "side-top",
+  "HQ-IN-GURUGRAM": "side-left", "HQ-ID-JAKARTA": "side-bottom", "HQ-MY-KL": "side-left",
   "SITE-US-01": "side-left", "ours-opelika": "side-left", "SITE-US-HQ1": "side-left", "SITE-US-RD3": "side-top",
 };
 
-type GeoLabel = { type: "state" | "city"; name: string; lat: number; lng: number; minor?: boolean };
+// 수도 자리에 도시 단위 핀이 함께 있는 국가 핀. 확대하면 도시 핀에 자리를 내준다.
+const COLOCATED = new Set(["C-KR", "C-CN", "C-IN", "C-ID"]);
+type GeoLabel = { type: "state" | "city" | "sitecountry"; name: string; lat: number; lng: number; minor?: boolean; side?: string };
 const GEO_LABELS: GeoLabel[] = [
   { type: "state", name: "조지아", lat: 31.55, lng: -83.2 },
   { type: "state", name: "앨라배마", lat: 31.55, lng: -87.3 },
@@ -71,11 +80,17 @@ const US_POLYGONS = [...BASE_POLYGONS, ...(geo as any).counties];
 
 type Marker = { type: "pin"; pin: Pin; lat: number; lng: number } | GeoLabel;
 const pinMarker = (pin: Pin): Marker => ({ type: "pin", pin, lat: pin.lat, lng: pin.lng });
-const WORLD_MARKERS: Marker[] = WORLD_PINS.map(pinMarker);
+// 국가 핀이 없는 나라는 멀리서 볼 때 점 옆에 나라 이름을 붙인다.
+const SITE_COUNTRY_LABELS: GeoLabel[] = SITE_COUNTRIES.map((c) => ({ type: "sitecountry", name: c.name, lat: c.label[0], lng: c.label[1], side: c.side }));
+const WORLD_MARKERS: Marker[] = [...SITE_COUNTRY_LABELS, ...WORLD_PINS.map(pinMarker)];
 const US_MARKERS: Marker[] = [...GEO_LABELS, ...US_PINS.map(pinMarker)];
 
 const inUS = (lat: number, lng: number) => lat > 24 && lat < 50 && lng > -126 && lng < -66;
 const zoomClass = (level: Level, alt: number) => (level === "world" ? "zoom-near" : alt > 0.5 ? "zoom-far" : alt > 0.24 ? "zoom-mid" : "zoom-near");
+// 세계 화면의 본부·연구개발 핀: 멀리서는 점, 가까이 가면 아이콘과 이름
+const worldZoomClass = (alt: number) => (alt > 0.9 ? "wz-far" : alt > 0.5 ? "wz-mid" : "wz-near");
+const ZOOM_CLASSES = ["zoom-far", "zoom-mid", "zoom-near"];
+const WZ_CLASSES = ["wz-far", "wz-mid", "wz-near"];
 
 type Props = {
   level: Level;
@@ -106,8 +121,13 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
     const pov = g.pointOfView();
     const next = zoomClass(s.level, pov.altitude);
     if (!host.classList.contains(next)) {
-      host.classList.remove("zoom-far", "zoom-mid", "zoom-near");
+      host.classList.remove(...ZOOM_CLASSES);
       host.classList.add(next);
+    }
+    const wz = worldZoomClass(pov.altitude);
+    if (!host.classList.contains(wz)) {
+      host.classList.remove(...WZ_CLASSES);
+      host.classList.add(wz);
     }
     if (performance.now() < s.flyingUntil) return;
     if (s.level === "world" && pov.altitude < 0.62 && inUS(pov.lat, pov.lng)) s.onAutoLevel("us");
@@ -132,7 +152,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
       const pov = g.pointOfView();
       const now = performance.now();
       const base = now < zoomTarget.current.until ? zoomTarget.current.alt : pov.altitude;
-      const altitude = Math.max(0.04, Math.min(2.6, base * factor));
+      const altitude = Math.max(0.025, Math.min(2.6, base * factor));
       zoomTarget.current = { alt: altitude, until: now + 400 };
       g.pointOfView({ lat: pov.lat, lng: pov.lng, altitude }, 300);
       window.setTimeout(() => settleRef.current(), 380);
@@ -148,7 +168,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
     for (const pin of ALL_PINS) {
       const el = document.createElement("button");
       el.type = "button";
-      el.className = `pin pin-${pin.kind}${pin.id === "C-US" ? " pin-focus" : ""}`;
+      el.className = `pin pin-${pin.kind}${pin.id === "C-US" ? " pin-focus" : ""}${COLOCATED.has(pin.id) ? " pin-colocated" : ""}`;
       el.style.setProperty("--pin-color", pin.id === "C-US" ? KIND_HEX.ours : KIND_HEX[pin.kind]);
       el.style.pointerEvents = "auto";
       el.dataset.testid = `pin-${pin.id}`;
@@ -170,7 +190,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
     };
     const capColor = (f: any) => {
       const { kind, id } = f.properties;
-      if (kind === "country") return COUNTRY_PIN[id] ? "#B9CCE0" : "#F3F2EC";
+      if (kind === "country") return COUNTRY_PIN[id] ? "#B9CCE0" : SITE_COUNTRY[id] ? "#D5E0EA" : "#F3F2EC";
       if (kind === "state") return STATE_KO[id] ? "#BCCEE1" : "#DDE6EE";
       const c = COUNTY_INFO[id];
       const on = selRegionCounty() === id;
@@ -186,7 +206,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
       .polygonSideColor(() => "rgba(0,0,0,0)")
       .polygonStrokeColor((f: any) => {
         const { kind, id } = f.properties;
-        if (kind === "country") return COUNTRY_PIN[id] ? "#6F8FB0" : "#BFC5BC";
+        if (kind === "country") return COUNTRY_PIN[id] ? "#6F8FB0" : SITE_COUNTRY[id] ? "#93A9BE" : "#BFC5BC";
         if (kind === "state") return "#8FA6BC";
         return KIND_HEX[COUNTY_INFO[id]?.kind ?? "plant"];
       })
@@ -195,7 +215,9 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
         const { kind, id } = f.properties;
         if (kind === "country") {
           const pin = WORLD_PINS.find((p) => p.id === COUNTRY_PIN[id]);
-          return pin ? `<b>${pin.name}</b> · 눌러서 상세 보기` : "";
+          if (pin) return `<b>${pin.name}</b> · 눌러서 상세 보기`;
+          const c = SITE_COUNTRY[id];
+          return c ? `<b>${c.name}</b> · 본부·연구개발 ${siteCount(c.name)}곳 · 눌러서 확대` : "";
         }
         if (kind === "state") return state.current.level === "world" ? "<b>미국</b> · 눌러서 도시별로 보기" : "";
         return COUNTY_INFO[id] ? `<b>${COUNTY_INFO[id].label}</b>` : "";
@@ -203,6 +225,12 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
       .onPolygonClick((f: any) => {
         const { kind, id } = f.properties;
         if (kind === "country" && COUNTRY_PIN[id]) state.current.onSelect(COUNTRY_PIN[id]);
+        else if (kind === "country" && SITE_COUNTRY[id]) {
+          const c = SITE_COUNTRY[id];
+          state.current.flyingUntil = performance.now() + 1150;
+          g.pointOfView({ lat: c.lat, lng: c.lng, altitude: c.alt }, 900);
+          window.setTimeout(() => settleRef.current(), 1200);
+        }
         else if (kind === "state" && state.current.level === "world") state.current.onRequestUS();
         else if (kind === "county") {
           const region = COUNTY_INFO[id]?.region;
@@ -213,7 +241,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
       .showPointerCursor(((type: string, d: any) => {
         if (type !== "polygon") return false;
         const { kind, id } = d.properties;
-        return kind === "county" || (kind === "country" && !!COUNTRY_PIN[id]) || (kind === "state" && state.current.level === "world");
+        return kind === "county" || (kind === "country" && (!!COUNTRY_PIN[id] || !!SITE_COUNTRY[id])) || (kind === "state" && state.current.level === "world");
       }) as any)
       .htmlLat("lat")
       .htmlLng("lng")
@@ -223,7 +251,12 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
         if (m.type !== "pin") {
           const el = document.createElement("div");
           el.className = `geo-label ${m.type}${m.minor ? " minor" : ""}`;
-          el.textContent = m.name;
+          if (m.type === "sitecountry") {
+            const span = document.createElement("span");
+            span.className = `side-${m.side}`;
+            span.textContent = m.name;
+            el.appendChild(span);
+          } else el.textContent = m.name;
           return el;
         }
         return els.current.get(m.pin.id)!;
@@ -248,7 +281,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
     sun.position.set(-1, 1.2, 1);
     g.lights([new AmbientLight(0xffffff, Math.PI * 0.9), sun]);
     const controls = g.controls();
-    controls.minDistance = 100 * 1.04;
+    controls.minDistance = 100 * 1.025;
     controls.maxDistance = 100 * 3.7;
     controls.enablePan = false;
     g.pointOfView(VIEWS.world, 0);
@@ -278,8 +311,8 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
     g.polygonsData(level === "world" ? BASE_POLYGONS : US_POLYGONS);
     host.classList.toggle("level-world", level === "world");
     host.classList.toggle("level-us", level === "us");
-    host.classList.remove("zoom-far", "zoom-mid", "zoom-near");
-    host.classList.add(zoomClass(level, g.pointOfView().altitude));
+    host.classList.remove(...ZOOM_CLASSES, ...WZ_CLASSES);
+    host.classList.add(zoomClass(level, g.pointOfView().altitude), worldZoomClass(g.pointOfView().altitude));
   }, [level]);
 
   // 선택 상태: 핀 강조, 직선거리 아크, 카운티 강조

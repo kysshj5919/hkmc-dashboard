@@ -253,6 +253,31 @@
 .zoom-far .pin:not(.is-selected):not(:hover) .pin-label,
 .zoom-mid .pin:not(.is-selected):not(:hover):not(.pin-ours) .pin-label { display: none; }
 .zoom-far .geo-label.minor, .zoom-far .geo-label.city, .zoom-mid .geo-label.city, .level-world .geo-label { display: none; }
+/* 세계 화면의 본부·연구개발 핀: 멀리서는 점만, 가까이 가면 아이콘과 이름 */
+.globe-host { isolation: isolate; }
+.level-world .pin-hq, .level-world .pin-rd { width: 22px; height: 22px; }
+.level-world .pin-hq svg, .level-world .pin-rd svg { width: 12px; height: 12px; }
+.level-world.wz-far .pin-hq:not(.is-selected), .level-world.wz-far .pin-rd:not(.is-selected) { width: 11px; height: 11px; border-width: 1.5px; box-shadow: 0 1px 3px rgba(20, 32, 43, 0.3); }
+.level-world.wz-far .pin-hq:not(.is-selected) svg, .level-world.wz-far .pin-rd:not(.is-selected) svg { display: none; }
+.level-world.wz-far .pin-hq:not(.is-selected):not(:hover) .pin-label,
+.level-world.wz-far .pin-rd:not(.is-selected):not(:hover) .pin-label,
+.level-world.wz-mid .pin-hq:not(.is-selected):not(:hover) .pin-label,
+.level-world.wz-mid .pin-rd:not(.is-selected):not(:hover) .pin-label { display: none; }
+/* 멀리서는 국가 핀이 같은 자리의 점을 덮고, 가까이서는 도시 핀이 위로 온다 */
+.level-world.wz-far .pin-country { z-index: 900 !important; }
+.level-world.wz-near .pin-colocated:not(.is-selected) { visibility: hidden; pointer-events: none !important; }
+.level-world.wz-far .geo-label.sitecountry { display: block; }
+.geo-label.sitecountry span {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(20, 32, 43, 0.82);
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
+}
+.geo-label.sitecountry .side-left { right: 11px; top: 50%; transform: translateY(-50%); }
+.geo-label.sitecountry .side-right { left: 11px; top: 50%; transform: translateY(-50%); }
+.geo-label.sitecountry .side-top { bottom: 9px; left: 50%; transform: translateX(-50%); }
+.level-world .pin.is-selected, .level-world .pin:hover { z-index: 1000 !important; }
 .pin-focus::after {
   content: "";
   position: absolute;

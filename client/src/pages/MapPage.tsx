@@ -141,11 +141,17 @@ export default function MapPage({ active }: { active: boolean }) {
                   <li className="flex items-center gap-1.5">
                     <span className="h-3.5 w-3.5 rounded-full border-2" style={{ borderColor: "var(--k-ours)" }} /> 이번 달 조사국
                   </li>
+                  <li className="flex items-center gap-1.5">
+                    <KindDot kind="hq" size={14} /> {KIND_LABEL.hq}
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <KindDot kind="rd" size={14} /> {KIND_LABEL.rd}
+                  </li>
                 </>
               )}
             </ul>
             <p className="rounded bg-card/85 px-2 py-1 text-xs text-muted-foreground">
-              {level === "us" ? "핀 위치는 도시 단위 근사" : "미국 외 핀은 국가 단위 표시"} · Boundaries: Natural Earth via world-atlas, U.S. Census Bureau via us-atlas
+              {level === "us" ? "핀 위치는 도시 단위 근사" : "미국 외 공장은 국가 단위, 본부·연구개발은 도시 단위 · 확대하면 이름 표시"} · Boundaries: Natural Earth via world-atlas, U.S. Census Bureau via us-atlas
             </p>
           </div>
         </div>

@@ -159,6 +159,46 @@
   "url": "https://www.hyundainews.com/en-us/releases/4135",
   "group": "회사 공시·공식 자료"
  },
+ "HMC_NET": {
+  "title": "현대자동차 글로벌 네트워크 안내 (2026-11-24 열람)",
+  "url": "https://www.hyundai.com/worldwide/en/company/hyundai-world-wide",
+  "group": "회사 공시·공식 자료"
+ },
+ "J_EU": {
+  "title": "현대차그룹 저널: 유럽기술연구소 (2026-05-28)",
+  "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-europe-technical-center-engineering-excellence",
+  "group": "회사 공시·공식 자료"
+ },
+ "EU_TEST": {
+  "title": "현대차그룹 유럽 시험·연구개발 시설 확장 (2025-01-24)",
+  "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-expands-testing-and-r%2526d-facilities-in-europe-to-accelerate-sustainable-innovation-0000000898",
+  "group": "회사 공시·공식 자료"
+ },
+ "J_CN": {
+  "title": "현대차그룹 저널: 중국연구소 (2026-07-10)",
+  "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-china-rnd-center",
+  "group": "회사 공시·공식 자료"
+ },
+ "J_IN": {
+  "title": "현대차그룹 저널: 인도기술연구소 (2026-03-10)",
+  "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-india-technical-research-center",
+  "group": "회사 공시·공식 자료"
+ },
+ "J_JP": {
+  "title": "현대차그룹 저널: 일본기술연구소 (2026-02-02)",
+  "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-japan-technical-research-center",
+  "group": "회사 공시·공식 자료"
+ },
+ "KIA_DESIGN": {
+  "title": "기아 글로벌 디자인 스튜디오 안내 (2026-11-04)",
+  "url": "https://worldwide.kia.com/en/design/design-stories/meet-the-creators",
+  "group": "회사 공시·공식 자료"
+ },
+ "KIA_NET": {
+  "title": "기아 채용 사이트 글로벌 네트워크 안내 (2026-11-24 열람)",
+  "url": "https://career.kia.com/eng/job/aboutKia.kc",
+  "group": "회사 공시·공식 자료"
+ },
  "BD_RMAC": {
   "title": "보스턴 다이내믹스 RMAC 개소 (2026-09-21)",
   "url": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/",

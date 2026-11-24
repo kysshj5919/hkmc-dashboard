@@ -19,6 +19,8 @@ export type Pin = {
   place: string;
   state?: string;
   group: string;
+  /** 세계 지도 본부·연구개발 핀이 속한 국가 */
+  country?: string;
   lat: number;
   lng: number;
   summary: string;
@@ -416,6 +418,7 @@ export const US_PINS: Pin[] = [
 export const UNPINNED = [
   { name: "HL-GA 배터리 공장", note: "메타플랜트 부지 안에 있어 메타플랜트 핀에 포함" },
   { name: "현대차그룹·SK온 합작 배터리 공장", note: "조지아주. 세부 위치 미확인이라 핀 없음. 2026년 내 가동 목표" },
+  { name: "기아 중남미권역본부", note: "플로리다주 마이애미. 기아 채용 사이트 안내 기준이며 주소 미확인이라 핀 없음" },
 ];
 
 /* ---------------- 핀: 세계 ---------------- */
@@ -424,7 +427,7 @@ const prodFact = (id: string): Fact => {
   return { label: `${p.entity}${p.city ? " · " + p.city : ""}`, value: `${p.actual.toLocaleString()}대`, note: `능력 ${p.capacity.toLocaleString()}대 · 가동률 ${p.util.toFixed(1)}%`, src: [p.co === "기아" ? "KIA_AR" : "HMC_AR"] };
 };
 const CAP_NOTE = "수도 위치에 표시한 국가 단위 핀입니다. 공장의 도시 위치는 해당 국가를 조사하는 달에 확정합니다.";
-export const WORLD_PINS: Pin[] = [
+const COUNTRY_PINS: Pin[] = [
   {
     id: "C-US", level: "world", kind: "country", name: "미국", short: "미국", place: "이번 달 상세 조사 국가", group: "북미", lat: 36.5, lng: -92, flyAlt: 0.8,
     summary: "완성차 공장 3곳(앨라배마 1, 조지아 2)과 본부·연구개발 거점이 있습니다. 미국 지도에서 도시별로 볼 수 있습니다.",
@@ -442,7 +445,7 @@ export const WORLD_PINS: Pin[] = [
     ],
   },
   {
-    id: "C-KR", level: "world", kind: "country", name: "한국", short: "한국", place: "본사 · 서울 서초구 헌릉로 12", group: "아시아태평양", lat: 37.47, lng: 127.04, flyAlt: 1.1,
+    id: "C-KR", level: "world", kind: "country", name: "한국", short: "한국", place: "국가 단위 표시", group: "아시아태평양", lat: 37.5665, lng: 126.978, flyAlt: 1.1,
     summary: "현대차·기아 본사와 남양연구소, 두 회사의 최대 생산 거점이 있습니다.",
     kpis: [
       { label: "현대차 국내 생산", value: "1,846,837대", note: "가동률 102.1%", src: ["HMC_AR"] },
@@ -451,10 +454,7 @@ export const WORLD_PINS: Pin[] = [
     ],
     sections: [
       { title: "2025년 생산", facts: [prodFact("SITE-KR-01"), prodFact("SITE-KR-02")] },
-      { title: "본사·연구개발", facts: [
-        { label: "현대차·기아 본사", value: "서울 서초구 헌릉로 12", src: ["HMC_AR", "KIA_WORK"] },
-        { label: "남양연구소", value: "경기 화성시 남양읍", src: ["KIA_WORK"] },
-      ] },
+      { title: "표시 기준", bullets: [{ text: CAP_NOTE }] },
     ],
   },
   {
@@ -521,16 +521,16 @@ export const WORLD_PINS: Pin[] = [
     sections: [{ title: "2025년 생산", facts: [prodFact("SITE-VN-01")] }, { title: "지분", bullets: [{ text: "현대차 50%, 현지 기업(탄콩) 50%. 지분은 절반이지만 현대차 연결 실적에 포함됩니다.", src: ["HMC_AR"] }, { text: CAP_NOTE }] }],
   },
   {
-    id: "C-ID", level: "world", kind: "country", name: "인도네시아", short: "인도네시아", place: "국가 단위 표시", group: "아시아태평양", lat: -6.2, lng: 106.85, flyAlt: 1.0,
+    id: "C-ID", level: "world", kind: "country", name: "인도네시아", short: "인도네시아", place: "국가 단위 표시", group: "아시아태평양", lat: -6.175, lng: 106.827, flyAlt: 1.0,
     summary: "현대차의 아세안 생산 거점입니다.",
     sections: [{ title: "2025년 생산", facts: [prodFact("SITE-ID-01")] }, { title: "지분", bullets: [{ text: "현대차가 100% 보유합니다.", src: ["HMC_AR"] }, { text: CAP_NOTE }] }],
   },
   {
-    id: "C-SG", level: "world", kind: "country", name: "싱가포르", short: "싱가포르", place: "HMGICS", group: "아시아태평양", lat: 1.35, lng: 103.82, flyAlt: 0.9,
+    id: "C-SG", level: "world", kind: "country", name: "싱가포르", short: "싱가포르", place: "HMGICS · 2 Bulim Link", group: "아시아태평양", lat: 1.356, lng: 103.69, flyAlt: 0.9,
     summary: "혁신센터 겸 소규모 제조 시설이 있습니다.",
     sections: [{ title: "지분", facts: [
       { label: "현대차", value: "40%", src: ["HMC_AR"] }, { label: "기아", value: "30%", src: ["KIA_AR"] }, { label: "나머지 30%", value: "미확인" },
-    ] }, { title: "유의 사항", bullets: [{ text: "연결 생산실적에 포함되지 않습니다." }] }],
+    ] }, { title: "유의 사항", bullets: [{ text: "연결 생산실적에 포함되지 않습니다." }, { text: "현대차그룹 싱가포르 글로벌 혁신센터(HMGICS)의 주소는 2 Bulim Link입니다.", src: ["HMC_NET"] }] }],
   },
   {
     id: "C-SA", level: "world", kind: "country", name: "사우디아라비아", short: "사우디", place: "국가 단위 표시", group: "인도·중동·아프리카", lat: 24.71, lng: 46.68, flyAlt: 1.0,
@@ -546,6 +546,287 @@ export const WORLD_PINS: Pin[] = [
       { label: "Kia Qazaqstan", value: "기아 50%", note: "합작 상대방 미확인", src: ["KIA_AR"] }, { label: "생산 규모", value: "미확인" },
     ] }, { title: "표시 기준", bullets: [{ text: CAP_NOTE }] }],
   },
+];
+
+/* ---------------- 핀: 세계 본부·연구개발 (미국 외) ---------------- */
+const CITY_NOTE = "도시 단위의 대략적인 위치입니다. 건물 좌표가 아닙니다.";
+const NET_NOTE = "주소는 현대차 공식 사이트의 글로벌 네트워크 안내를 따랐습니다. 게시일이 없는 현행 페이지이며 2026-11-24에 확인했습니다.";
+const KIA_NET_NOTE = "기아 권역본부의 도시는 기아 채용 사이트의 현행 안내를 따랐고, 주소는 미확인입니다. 권역본부 직제는 2025 사업보고서의 임원 현황으로 확인했습니다.";
+export const WORLD_SITE_PINS: Pin[] = [
+  /* 한국 */
+  {
+    id: "HQ-KR-SEOUL", level: "world", kind: "hq", name: "현대차·기아 본사", short: "양재 본사", place: "서울 서초구 헌릉로 12", country: "한국", group: "아시아태평양", lat: 37.4643, lng: 127.0428, flyAlt: 0.1,
+    summary: "현대자동차와 기아가 함께 쓰는 본사입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "서울 서초구 헌릉로 12", src: ["HMC_NET", "KIA_WORK"] },
+        { label: "현대차의 기아 지분", value: "35.17%", note: "영문 감사보고서는 34.53%", src: ["HMC_AR", "KIA_AUDIT"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "RD-KR-NAMYANG", level: "world", kind: "rd", name: "남양연구소 (현대·기아 기술연구소)", short: "남양연구소", place: "경기 화성시 현대연구소로 150", country: "한국", group: "아시아태평양", lat: 37.165, lng: 126.815, flyAlt: 0.1,
+    summary: "현대차와 기아가 함께 쓰는 중심 연구소입니다. 해외 기술연구소는 이곳과 협업해 현지 모델을 개발합니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "경기 화성시 현대연구소로 150", src: ["HMC_NET"] },
+        { label: "기아 글로벌 디자인", value: "남양 소재", note: "미국·유럽·중국·인도 스튜디오와 협업", src: ["KIA_DESIGN"] },
+      ] },
+      { title: "해외 연구소와의 관계", bullets: [
+        { text: "인도기술연구소는 2006년 남양연구소 지원 조직으로 출발했습니다.", src: ["J_IN"] },
+        { text: "중국·일본 연구소도 남양연구소와 함께 현지 기능을 개발한 사례가 소개됐습니다.", src: ["J_CN", "J_JP"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "RD-KR-MABUK", level: "world", kind: "rd", name: "환경기술연구소", short: "환경기술연구소", place: "경기 용인시 기흥구 마북로 240번길 17-5", country: "한국", group: "아시아태평양", lat: 37.2975, lng: 127.118, flyAlt: 0.1,
+    summary: "현대차·기아의 연구개발 거점 가운데 하나로 용인 마북에 있습니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "경기 용인시 기흥구 마북로 240번길 17-5", src: ["KIA_WORK"] },
+        { label: "연구 분야", value: "미확인", note: "공식 안내에는 주소만 있음" },
+      ] },
+      { title: "표시 기준", bullets: [{ text: CITY_NOTE }] },
+    ],
+  },
+  /* 독일 */
+  {
+    id: "HQ-DE-OFFENBACH", level: "world", kind: "hq", name: "현대차 유럽법인 (Hyundai Motor Europe)", short: "현대 유럽법인", place: "독일 헤센주 오펜바흐", country: "독일", group: "유럽", lat: 50.1087, lng: 8.7335, flyAlt: 0.045,
+    summary: "현대차의 유럽 마케팅과 판매를 맡는 법인입니다. 독일 판매법인도 같은 주소를 씁니다.",
+    kpis: [
+      { label: "현대차 지분", value: "100%", note: "Hyundai Motor Europe GmbH", src: ["HMC_AR"] },
+      { label: "사업 내용", value: "마케팅·완성차 판매", src: ["HMC_AR"] },
+    ],
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "Kaiserleipromenade 5, 63067 Offenbach", src: ["HMC_NET"] },
+        { label: "같은 주소의 법인", value: "Hyundai Motor Deutschland", note: "독일 판매법인, 현대차 100%", src: ["HMC_NET", "HMC_AR"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "HQ-DE-FRANKFURT", level: "world", kind: "hq", name: "기아 유럽본부 · 기아 유럽디자인센터", short: "기아 유럽본부", place: "독일 헤센주 프랑크푸르트", country: "독일", group: "유럽", lat: 50.1128, lng: 8.648, flyAlt: 0.045,
+    summary: "기아의 유럽 지주회사와 유럽 디자인 스튜디오가 있는 도시입니다.",
+    kpis: [
+      { label: "기아 지분", value: "100%", note: "Kia Europe GmbH · 지주회사", src: ["KIA_AR"] },
+      { label: "설립", value: "2002년 5월", src: ["KIA_AR"] },
+    ],
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "Kia Europe 주소", value: "Theodor-Heuss-Allee 11, 60486 Frankfurt am Main", src: ["KIA_AR"] },
+        { label: "같은 주소의 법인", value: "Kia Deutschland", note: "독일 판매법인", src: ["KIA_AR"] },
+        { label: "기아 디자인 유럽", value: "프랑크푸르트 소재", note: "유럽 시장용 디자인 개발", src: ["KIA_DESIGN"] },
+      ] },
+      { title: "참고", bullets: [
+        { text: "현대차그룹은 2023년 프랑크푸르트에 UX 스튜디오를 세웠습니다. 세부 주소는 미확인입니다.", src: ["J_EU"] },
+        { text: CITY_NOTE },
+      ] },
+    ],
+  },
+  {
+    id: "RD-DE-RUSSELSHEIM", level: "world", kind: "rd", name: "유럽기술연구소 (HMETC) · 현대 유럽디자인센터", short: "유럽기술연구소", place: "독일 헤센주 뤼셀스하임", country: "독일", group: "유럽", lat: 49.993, lng: 8.42, flyAlt: 0.045,
+    summary: "1995년에 세운 현대차그룹의 유럽 연구개발 거점입니다. 현대차와 기아의 유럽 전용 모델 개발을 맡아 왔습니다.",
+    kpis: [
+      { label: "임직원", value: "약 500명", src: ["J_EU"] },
+      { label: "현대차 지분", value: "100%", note: "HMETC", src: ["HMC_AR"] },
+    ],
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "Hyundai-Platz, 65428 Rüsselsheim", src: ["HMC_NET"] },
+        { label: "같은 주소의 조직", value: "Hyundai Design Center Europe", src: ["HMC_NET"] },
+        { label: "설립", value: "1995년", src: ["J_EU"] },
+      ] },
+      { title: "역할과 시설", bullets: [
+        { text: "유럽 전용 모델인 기아 씨드와 현대 i30 개발을 주도했고, 고성능 브랜드 N의 주행 성능 검증을 맡았습니다.", src: ["J_EU"] },
+        { text: "스퀘어 캠퍼스를 새로 지어 개발 시설을 넓혔고, 그룹에서 가장 큰 4륜 소음·진동 시험 설비를 들였습니다.", src: ["J_EU", "EU_TEST"] },
+        { text: "스퀘어 캠퍼스의 개소 시점은 자료마다 다르게 적혀 있어 확정하지 않았습니다." },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "RD-DE-NURBURG", level: "world", kind: "rd", name: "뉘르부르크링 테스트센터", short: "뉘르부르크링", place: "독일 라인란트팔츠주 뉘르부르크", country: "독일", group: "유럽", lat: 50.34, lng: 6.95, flyAlt: 0.12,
+    summary: "뉘르부르크링 서킷 옆에 있는 주행 시험 시설입니다. 현대·기아·제네시스 차량의 주행 성능과 내구성을 검증합니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "내구 시험 시작", value: "2011년", src: ["EU_TEST"] },
+        { label: "테스트센터 설립", value: "2013년", src: ["EU_TEST"] },
+        { label: "최근 증설", value: "834㎡ 추가", note: "2025년 1월 발표", src: ["EU_TEST"] },
+      ] },
+      { title: "역할", bullets: [
+        { text: "유럽기술연구소가 유럽 판매 차량과 주요 글로벌 모델의 승차감·핸들링, 소음·진동 성능을 이곳에서 다듬습니다.", src: ["J_EU"] },
+        { text: CITY_NOTE },
+      ] },
+    ],
+  },
+  /* 중국 */
+  {
+    id: "HQ-CN-BEIJING", level: "world", kind: "hq", name: "현대차그룹 중국 유한공사 (HMGC)", short: "HMGC 베이징", place: "중국 베이징 차오양구", country: "중국", group: "중국", lat: 39.9575, lng: 116.462, flyAlt: 0.05,
+    summary: "현대차그룹의 중국 투자 법인입니다.",
+    kpis: [
+      { label: "현대차 지분", value: "60%", note: "사업 내용: 투자", src: ["HMC_AR"] },
+    ],
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "No.38 Xiaoyun Road, Chaoyang District, Beijing", note: "hyundai-motor Tower 25층", src: ["HMC_NET"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "RD-CN-YANTAI", level: "world", kind: "rd", name: "중국기술연구소 · 기아 넥스트 디자인 차이나", short: "중국기술연구소", place: "중국 산둥성 옌타이", country: "중국", group: "중국", lat: 37.53, lng: 121.39, flyAlt: 0.3,
+    summary: "2013년에 연 중국 연구개발 거점입니다. 중국 전용 모델을 현지에서 개발합니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "위치", value: "산둥성 옌타이시", note: "세부 주소 미확인", src: ["J_CN"] },
+        { label: "개소", value: "2013년", src: ["J_CN"] },
+        { label: "기아 디자인", value: "Kia Next Design China", note: "중국 전용 차량 디자인", src: ["KIA_DESIGN"] },
+      ] },
+      { title: "역할", bullets: [
+        { text: "쿠스토, 일렉시오 등 중국 전용 모델을 개발했습니다.", src: ["J_CN"] },
+        { text: CITY_NOTE },
+      ] },
+    ],
+  },
+  {
+    id: "RD-CN-SHANGHAI", level: "world", kind: "rd", name: "AVP 차이나 · 기아 퓨처 디자인 차이나", short: "상하이", place: "중국 상하이 황푸구", country: "중국", group: "중국", lat: 31.2304, lng: 121.485, flyAlt: 0.3,
+    summary: "소프트웨어 중심 차량 기술을 연구하는 조직과 기아의 중국 디자인 전략 스튜디오가 있는 도시입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "AVP 차이나", value: "2021년 6월 설립", note: "2025년에 중국선행기술연구소에서 이름 변경", src: ["J_CN"] },
+        { label: "위치", value: "상하이시 황푸구", note: "세부 주소 미확인", src: ["J_CN"] },
+        { label: "기아 디자인", value: "Kia Future Design China", note: "중국 디자인 흐름 분석", src: ["KIA_DESIGN"] },
+        { label: "기아중국", value: "상하이", note: "기아 채용 사이트 안내 기준, 주소 미확인", src: ["KIA_NET"] },
+      ] },
+      { title: "역할과 계획", bullets: [
+        { text: "AI 에이전트, 동작 인식 등 차량 소프트웨어 기능과 사용자 경험을 연구합니다.", src: ["J_CN"] },
+        { text: "2026년 7월 상하이에 UX 스튜디오를 열 예정이라고 발표했습니다. 실제 개관 여부는 미확인입니다.", src: ["J_CN"] },
+        { text: CITY_NOTE },
+      ] },
+    ],
+  },
+  {
+    id: "RD-CN-CHENGDU", level: "world", kind: "rd", name: "중국상용기술연구소", short: "중국상용연구소", place: "중국 쓰촨성 청두", country: "중국", group: "중국", lat: 30.6, lng: 104.07, flyAlt: 0.3,
+    summary: "2012년에 연 상용차 연구개발 거점입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "위치", value: "쓰촨성 청두시", note: "세부 주소 미확인", src: ["J_CN"] },
+        { label: "개소", value: "2012년", src: ["J_CN"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: CITY_NOTE }] },
+    ],
+  },
+  /* 인도 */
+  {
+    id: "HQ-IN-GURUGRAM", level: "world", kind: "hq", name: "현대차 인도법인 구루그람 사무소 · 기아 인디아", short: "구루그람", place: "인도 하리아나주 구루그람", country: "인도", group: "인도·중동·아프리카", lat: 28.467, lng: 77.066, flyAlt: 0.06,
+    summary: "현대차 인도법인의 사무소가 있는 도시입니다. 기아 인디아의 권역본부도 이 도시로 안내돼 있습니다. 두 회사의 공장은 다른 주에 있습니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "Hyundai Motor India", value: "Plot C-11, City Center, Sector 29, Gurugram", src: ["HMC_NET"] },
+        { label: "현대차 지분", value: "82.50%", note: "현지 상장", src: ["HMC_AR"] },
+        { label: "기아 인디아", value: "구루그람(구르가온)", note: "채용 사이트 안내 기준, 주소 미확인", src: ["KIA_NET"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: KIA_NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "RD-IN-HYDERABAD", level: "world", kind: "rd", name: "인도기술연구소 (HMIE) · 기아 디자인 인디아", short: "인도기술연구소", place: "인도 텔랑가나주 하이데라바드", country: "인도", group: "인도·중동·아프리카", lat: 17.4474, lng: 78.3762, flyAlt: 0.3,
+    summary: "인도와 아세안 시장용 소형차 개발을 맡는 연구개발 거점입니다.",
+    kpis: [
+      { label: "설립", value: "2006년", note: "남양연구소 지원 조직으로 출발", src: ["J_IN"] },
+      { label: "지분", value: "현대차 인도법인 100%", note: "HMIE", src: ["HMC_AR"] },
+    ],
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "Opp. Hi-Tech City Railway Station, Hyderabad", src: ["HMC_NET"] },
+        { label: "기아 디자인", value: "Kia Design India", note: "디지털 모델링, 화면·사용성 연구", src: ["KIA_DESIGN"] },
+      ] },
+      { title: "역할과 계획", bullets: [
+        { text: "크레타, 베뉴, 쏘넷, 시로스, 엑스터 등 인도 전략 모델의 현지화 개발에 참여했습니다.", src: ["J_IN"] },
+        { text: "2028년 인도에 차량시험장과 파일럿센터를 갖춘 신흥시장 통합 연구개발 허브를 세울 계획입니다. 위치는 미확인입니다.", src: ["J_IN"] },
+        { text: NET_NOTE },
+        { text: CITY_NOTE },
+      ] },
+    ],
+  },
+  /* 일본 */
+  {
+    id: "RD-JP-YOKOHAMA", level: "world", kind: "rd", name: "일본기술연구소 · Hyundai Mobility Japan", short: "일본기술연구소", place: "일본 가나가와현 요코하마", country: "일본", group: "아시아태평양", lat: 35.4575, lng: 139.6325, flyAlt: 0.3,
+    summary: "1995년에 세운 연구소로 2012년 요코하마로 옮겼습니다. 일본 판매법인도 같은 지구에 있습니다.",
+    kpis: [
+      { label: "설립", value: "1995년", note: "2012년 요코하마로 통합 이전", src: ["J_JP"] },
+      { label: "현대차 지분", value: "100%", note: "판매법인 HMJ", src: ["HMC_AR"] },
+    ],
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "연구소 주소", value: "Minatomirai Center Bldg 16F, 3-6-1 Minatomirai, Yokohama", src: ["HMC_NET"] },
+        { label: "판매법인 주소", value: "Yokohama Connect Square 9F, 3-3-3 Minatomirai, Yokohama", src: ["HMC_NET"] },
+      ] },
+      { title: "역할과 시설", bullets: [
+        { text: "전고체 배터리, 재활용 소재, 전력변환 기술처럼 일본이 강한 분야의 소재·요소 기술을 연구합니다.", src: ["J_JP"] },
+        { text: "2024년 신야마시타 차량시험 연구소를 열었습니다.", src: ["J_JP"] },
+        { text: NET_NOTE },
+        { text: CITY_NOTE },
+      ] },
+    ],
+  },
+  /* 동남아 */
+  {
+    id: "HQ-ID-JAKARTA", level: "world", kind: "hq", name: "현대차 아세안 본부", short: "아세안 본부", place: "인도네시아 자카르타", country: "인도네시아", group: "아시아태평양", lat: -6.2338, lng: 106.8235, flyAlt: 0.06,
+    summary: "현대차의 아세안 지역 본부입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "Wisma Mulia 25층, Jl. Jend. Gatot Subroto No. 42, Jakarta Selatan", src: ["HMC_NET"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  {
+    id: "HQ-MY-KL", level: "world", kind: "hq", name: "기아 아태권역본부", short: "기아 아태본부", place: "말레이시아 쿠알라룸푸르", country: "말레이시아", group: "아시아태평양", lat: 3.15, lng: 101.7, flyAlt: 0.3,
+    summary: "기아의 아시아태평양 권역본부입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "위치", value: "쿠알라룸푸르", note: "주소 미확인", src: ["KIA_NET"] },
+        { label: "관련 법인", value: "Kia Asia Pacific Sdn. Bhd.", note: "기아 100%", src: ["KIA_AR"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: KIA_NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  /* 중동 */
+  {
+    id: "HQ-AE-DUBAI", level: "world", kind: "hq", name: "현대차 · 기아 아중동권역본부", short: "아중동 본부", place: "아랍에미리트 두바이", country: "아랍에미리트", group: "인도·중동·아프리카", lat: 25.1857, lng: 55.2644, flyAlt: 0.3,
+    summary: "현대차와 기아가 각각 중동·아프리카 권역본부를 둔 도시입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "현대차 아중동권역본부", value: "Suite 2402, U-Bora Tower, Business Bay, Dubai", src: ["HMC_NET"] },
+        { label: "기아 아중동권역본부", value: "두바이", note: "주소 미확인", src: ["KIA_NET"] },
+        { label: "기아 관련 법인", value: "Kia Middle East & Africa FZE", note: "기아 100%", src: ["KIA_AR"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: KIA_NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+  /* 중남미 */
+  {
+    id: "HQ-BR-SAOPAULO", level: "world", kind: "hq", name: "현대차 브라질 · 중남미 사무소", short: "중남미 사무소", place: "브라질 상파울루", country: "브라질", group: "중남미", lat: -23.61, lng: -46.6975, flyAlt: 0.3,
+    summary: "현대차 브라질 법인의 사무소이자 중남미 지역 사무소입니다.",
+    sections: [
+      { title: "기본 정보", facts: [
+        { label: "주소", value: "Av. das Nações Unidas, 14.171, Torre Crystal, São Paulo", src: ["HMC_NET"] },
+      ] },
+      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: CITY_NOTE }] },
+    ],
+  },
+];
+export const WORLD_PINS: Pin[] = [...COUNTRY_PINS, ...WORLD_SITE_PINS];
+/** 본부·연구개발 핀만 있는 국가(국가 핀 없음)의 지도 시점 */
+export const SITE_COUNTRIES: { iso: string; name: string; lat: number; lng: number; alt: number; label: [number, number]; side: "left" | "right" | "top" }[] = [
+  { iso: "276", name: "독일", lat: 50.2, lng: 8.0, alt: 0.16, label: [50.15, 8.2], side: "left" },
+  { iso: "392", name: "일본", lat: 35.5, lng: 139.4, alt: 0.3, label: [35.4575, 139.6325], side: "right" },
+  { iso: "784", name: "아랍에미리트", lat: 25.0, lng: 55.0, alt: 0.3, label: [25.1857, 55.2644], side: "top" },
+  { iso: "458", name: "말레이시아", lat: 3.5, lng: 102.0, alt: 0.3, label: [3.15, 101.7], side: "top" },
 ];
 
 export const ALL_PINS: Pin[] = [...US_PINS, ...WORLD_PINS];
@@ -624,6 +905,9 @@ export const UNKNOWN = [
   "주별 인센티브 금액(조지아 자료는 기준 기간 밖이라 제외)",
   "기아의 지역별 거점 수 집계",
   "미국 외 공장의 도시 단위 위치(해당 국가 조사 월에 확정)",
+  "기아 해외 권역본부의 주소(도시만 확인), 기아 러시아 권역본부의 현재 운영 여부",
+  "유럽기술연구소 스퀘어 캠퍼스의 개소 시점(자료마다 2024년 11월, 2025년 3월 등으로 다름), 상하이 UX 스튜디오 개관 여부",
+  "인도 통합 연구개발 허브(2028년 계획)의 위치, 환경기술연구소의 연구 분야",
   "KOTRA 국가정보 미국편, 2026 투자실무 가이드 PDF는 미반영",
   "USMCA 2026년 7월 공동검토 결과",
 ];

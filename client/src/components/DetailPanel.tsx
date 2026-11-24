@@ -1,7 +1,7 @@
 import { ArrowRight, MapPinned, X } from "lucide-react";
 import { Link } from "wouter";
 import {
-  ALL_PINS, HKMC_PLANT_IDS, KIND_LABEL, PLANTS, REGIONS, REGION_NOTE, UNPINNED, US_PINS, type Pin, type Region,
+  ALL_PINS, HKMC_PLANT_IDS, KIND_LABEL, PLANTS, REGIONS, REGION_NOTE, UNPINNED, US_PINS, WORLD_SITE_PINS, type Pin, type Region,
 } from "@/data/content";
 import { Bullets, Facts, HBar, KIND_COLOR, KindDot, Kpi, SrcLinks } from "@/components/bits";
 import { G } from "@/components/glossary";
@@ -46,6 +46,40 @@ function Distances({ pin, onSelect }: { pin: Pin; onSelect: (id: string) => void
       <p className="mt-2 text-xs text-muted-foreground">
         <G max={1}>핀 좌표로 계산한 직선거리입니다. 실제 도로 거리와 운송 시간은 더 길기 때문에 참고용으로만 보세요.</G>
       </p>
+    </section>
+  );
+}
+
+const SITE_COUNTRY_ORDER = ["한국", "독일", "중국", "인도", "일본", "인도네시아", "말레이시아", "아랍에미리트", "브라질"];
+
+function SiteButton({ p, onSelect }: { p: Pin; onSelect: (id: string) => void }) {
+  return (
+    <button type="button" onClick={() => onSelect(p.id)} data-testid={`button-related-${p.id}`} className="-mx-1.5 flex min-h-11 w-[calc(100%+12px)] items-center gap-2.5 rounded-md px-1.5 py-1 text-left hover-elevate">
+      <KindDot kind={p.kind} size={20} />
+      <span className="min-w-0">
+        <span className="block text-[13px] font-medium leading-tight">{p.name}</span>
+        <span className="block text-xs text-muted-foreground">{p.place}</span>
+      </span>
+    </button>
+  );
+}
+
+/** 세계 지도에서 같은 나라의 본부·연구개발 핀으로 이동하는 목록 */
+function RelatedSites({ pin, onSelect }: { pin: Pin; onSelect: (id: string) => void }) {
+  if (pin.level !== "world") return null;
+  const country = pin.kind === "country" ? pin.name : pin.country;
+  const rows = WORLD_SITE_PINS.filter((p) => p.country === country && p.id !== pin.id);
+  if (!rows.length) return null;
+  return (
+    <section>
+      <H>{pin.kind === "country" ? `${country}의 본부·연구개발 거점` : `${country}의 다른 본부·연구개발 거점`}</H>
+      <ul>
+        {rows.map((p) => (
+          <li key={p.id}>
+            <SiteButton p={p} onSelect={onSelect} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -176,6 +210,7 @@ function PinDetail({ pin, onSelect, onClose, onOpenUS }: { pin: Pin; onSelect: (
           </section>
         )}
         <Distances pin={pin} onSelect={onSelect} />
+        <RelatedSites pin={pin} onSelect={onSelect} />
         {region && <RegionBlock r={region} />}
         {pin.sections.map((s) => (
           <section key={s.title}>
@@ -195,8 +230,8 @@ function Overview({ level, onSelect }: { level: Level; onSelect: (id: string) =>
     return (
       <div className="space-y-5 px-4 pb-8 pt-4" data-testid="overview-world">
         <div>
-          <h2 className="text-base font-semibold">세계 생산 거점 개요</h2>
-          <p className="mt-1 text-[13px] text-muted-foreground">지구본의 핀이나 아래 목록을 누르면 국가별 생산과 지분 정보가 열립니다. 미국은 도시 단위로 들어갈 수 있습니다.</p>
+          <h2 className="text-base font-semibold">세계 거점 개요</h2>
+          <p className="mt-1 text-[13px] text-muted-foreground">지구본의 핀이나 아래 목록을 누르면 국가별 생산·지분 정보와 본부·연구개발 거점 정보가 열립니다. 미국은 도시 단위로 들어갈 수 있습니다.</p>
         </div>
         <section>
           <H>2025년 생산 거점 14곳</H>
@@ -225,6 +260,30 @@ function Overview({ level, onSelect }: { level: Level; onSelect: (id: string) =>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
             <G>막대는 생산실적, 세로선은 관리기준 생산능력, 오른쪽 숫자는 가동률입니다. 주황색은 미국 공장입니다. 중국 합작 공장과 싱가포르는 연결 생산실적에 들어가지 않아 목록에 없습니다.</G>{" "}
             <SrcLinks src={["HMC_AR", "KIA_AR"]} />
+          </p>
+        </section>
+        <section data-testid="overview-world-sites">
+          <H>{`미국 외 본부·연구개발 거점 ${WORLD_SITE_PINS.length}곳`}</H>
+          <div className="space-y-3">
+            {SITE_COUNTRY_ORDER.map((c) => {
+              const rows = WORLD_SITE_PINS.filter((p) => p.country === c);
+              if (!rows.length) return null;
+              return (
+                <div key={c}>
+                  <h4 className="mb-0.5 text-xs font-semibold text-muted-foreground">{c}</h4>
+                  <ul>
+                    {rows.map((p) => (
+                      <li key={p.id}>
+                        <SiteButton p={p} onSelect={onSelect} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            도시 단위 위치입니다. 지구본에서는 멀리서 작은 점으로 보이고, 확대하면 이름이 나타납니다. 미국의 본부·연구개발 거점은 미국 지도에 있습니다. <SrcLinks src={["HMC_NET", "KIA_AR", "KIA_DESIGN", "KIA_NET"]} />
           </p>
         </section>
       </div>

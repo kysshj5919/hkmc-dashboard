@@ -11,7 +11,7 @@ export function SiteList({ selectedId, onSelect }: { selectedId: string | null; 
   const [q, setQ] = useState("");
   const groups = useMemo(() => {
     const k = q.trim().toLowerCase();
-    const match = (p: Pin) => !k || [p.name, p.short, p.place, p.group, KIND_LABEL[p.kind]].some((s) => s.toLowerCase().includes(k));
+    const match = (p: Pin) => !k || [p.name, p.short, p.place, p.group, p.country ?? "", KIND_LABEL[p.kind]].some((s) => s.toLowerCase().includes(k));
     const build = (pins: Pin[], order: string[], prefix: string) =>
       order.map((g) => ({ title: g === "우리 회사" ? g : `${prefix}${g}`, pins: pins.filter((p) => p.group === g && match(p)) })).filter((g) => g.pins.length);
     return [...build(US_PINS, US_ORDER, "미국 · "), ...build(WORLD_PINS, WORLD_ORDER, "세계 · ")];
@@ -30,7 +30,7 @@ export function SiteList({ selectedId, onSelect }: { selectedId: string | null; 
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="거점·도시·주 검색"
+            placeholder="거점·도시·국가 검색"
             data-testid="input-site-search"
             className="h-11 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
@@ -57,7 +57,7 @@ export function SiteList({ selectedId, onSelect }: { selectedId: string | null; 
                     <KindDot kind={p.kind} size={20} />
                     <span className="min-w-0">
                       <span className="block truncate text-[13px] font-medium leading-tight">{p.level === "world" ? p.name : p.name.replace(/\s*\(.*\)$/, "")}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{p.level === "world" ? p.summary : p.place.replace(/\s*\(.*\)$/, "")}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{p.kind === "country" ? p.summary : p.place.replace(/\s*\(.*\)$/, "")}</span>
                     </span>
                   </button>
                 </li>
