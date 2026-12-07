@@ -1,6 +1,7 @@
 import raw from "@/data/sources.json";
 
-export type Source = { key: string; title: string; url: string; group: string; short: string };
+export type SourceScope = "world" | "us" | "both";
+export type Source = { key: string; title: string; url: string; group: string; scope: SourceScope; short: string };
 
 function shorten(title: string, group: string): string {
   if (group === "KOTRA") {
@@ -11,7 +12,7 @@ function shorten(title: string, group: string): string {
 }
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(
-  Object.entries(raw as Record<string, { title: string; url: string; group: string }>).map(([key, v]) => [
+  Object.entries(raw as Record<string, { title: string; url: string; group: string; scope: SourceScope }>).map(([key, v]) => [
     key,
     { key, ...v, short: shorten(v.title, v.group) },
   ]),

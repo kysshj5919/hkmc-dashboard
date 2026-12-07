@@ -2,291 +2,523 @@
  "K_PARTS": {
   "title": "美 자동차 부품 시장, 정책 전환 속 공급망 진입 기회 확대 (디트로이트무역관, 2026-03-05)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=180&CONTENTS_NO=1&bbsGbn=243&bbsSn=243&pNttSn=239332",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_TRADE": {
   "title": "미국 자동차·부품 통상 이슈, 기업들의 주요 문의와 대응 방안 (디트로이트무역관, 2025-09-08)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=90&bbsSn=244&pNttSn=233834&CONTENTS_NO=1",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_LABOR": {
   "title": "미국 제조업 인력난 심화 (시카고무역관, 2025-12-10)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=80&bbsSn=242&pNttSn=236608&CONTENTS_NO=2",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_SEMINAR": {
   "title": "미국 동남부 진출기업을 위한 경제 세미나 및 상담회 현장 (애틀랜타무역관, 2025-09-09)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=110&bbsSn=245&pNttSn=234015&CONTENTS_NO=1",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_SUMMIT": {
   "title": "미국 동남부 투자진출 기업을 위한 현지법인 운영 효율화 전략 (애틀랜타무역관, 2026-10-29)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=70&CONTENTS_NO=1&bbsGbn=00&bbsSn=322&pNttSn=244880",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_GEORGIA": {
   "title": "물류 자동화와 데이터 산업의 요충지로 도약하는 조지아주 (애틀랜타무역관, 2025-05-28)",
   "url": "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=4270&bbsSn=322&pNttSn=229767&CONTENTS_NO=1",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_VISA": {
   "title": "미국 기업 출장·전문 인력 파견 환경의 변화와 한국 기업의 대응 전략 (실리콘밸리무역관 기고, 2025-12-09)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=70&CONTENTS_NO=1&bbsGbn=00&bbsSn=246&pNttSn=237326",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_USMCA": {
   "title": "2026년 USMCA 개정 쟁점 (멕시코시티무역관, 2025-11-04)",
   "url": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?SITE_NO=3&MENU_ID=90&bbsSn=244&pNttSn=235870&CONTENTS_NO=1",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_CANCEL": {
   "title": "미국 클린 에너지 투자 환경 변화에 따른 영향과 전망 (뉴욕무역관, 2025-06-16)",
   "url": "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=4270&CONTENTS_NO=1&bbsGbn=322&bbsSn=322&pNttSn=230462",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "K_BATTERY": {
   "title": "미국 전기차용 리튬이온배터리 시장동향 (실리콘밸리무역관, 2026-06-09)",
   "url": "https://dream.kotra.or.kr/dream/cms/news/actionKotraBoardDetail.do?SITE_NO=2&MENU_ID=3530&bbsSn=254&pNttSn=242026&CONTENTS_NO=1",
-  "group": "KOTRA"
+  "group": "KOTRA",
+  "scope": "us"
  },
  "HMC_AR": {
   "title": "현대자동차 2025 사업보고서",
   "url": "https://www.hyundai.com/content/dam/hyundai/ww/en/images/company/investor-relations/financial-Information/report-ko/business-report-ko/2025-annual-report-ko.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
  },
  "KIA_AR": {
   "title": "기아 2025 사업보고서",
   "url": "https://worldwide.kia.com/files/investors/audit-business-report/na/203425536/efrj/203425524irbi.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
  },
  "KIA_AUDIT": {
   "title": "기아 2025 영문 감사보고서",
   "url": "https://worldwide.kia.com/files/investors/financial-audit-report/zc/203425395/drvr/203425371cnyu.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
  },
  "SR26": {
   "title": "현대자동차 2026 지속가능성보고서",
   "url": "https://www.hyundai.com/content/dam/hyundai/kr/ko/data/company-report/2026/10/26/hmc-sr-eng-2026.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "CEO26": {
   "title": "현대차 2026 CEO 인베스터 데이 (2026-08-26)",
   "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-company-charts-profit-driven-growth-roadmap-at-2026-ceo-investor-day",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
  },
  "CEO25": {
   "title": "현대차 2025 CEO 인베스터 데이 (2025-09-18)",
   "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-motor-company-unveils-bold-2030-vision-and-product-roadmap-at-2025-ceo-investor-day",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
  },
  "INV26": {
   "title": "현대차그룹 미국 투자 260억 달러 발표 (2025-08-26)",
   "url": "https://www.hyundainews.com/assets/documents/original/68175-HyundaiMotorGroupIncreasesUSInvestmentto26BilliontoAccelerateGrowthandInnovation.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HMNA": {
   "title": "HMNA 2026~2030 제품 계획 (2026-03-26)",
   "url": "https://www.hyundainews.com/assets/applications/original/70495-hmna-2026-2030-product-press-release-final.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HMGMA_OPEN": {
   "title": "HMGMA 준공 보도자료 (2025-03-26)",
   "url": "https://www.hmgma.com/2025/03/26/hyundai-motor-group-metaplant-america-celebrates-grand-opening-powering-u-s-economic-growth/",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HMGMA_HOME": {
   "title": "HMGMA 홈페이지",
   "url": "https://www.hmgma.com/",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HMGMA_STORY": {
   "title": "현대차그룹 저널: 메타플랜트 (2025-04-18)",
   "url": "https://www.hyundaimotorgroup.com/en/story/hyundai-motor-group-metaplant-america-future-mobility",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "W_HMGMA": {
   "title": "HMGMA 생산직 채용 공고 (2026-11-04)",
   "url": "https://careers-americas.hyundai.com/hmgma/job/Ellabell-Production-Team-Member-GA-31308/1447771200/",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HMMA_FACT": {
   "title": "HMMA 팩트시트 (2025-05)",
   "url": "https://www.hmmausa.com/wp-content/uploads/2025/04/Fact-Sheet-May-2025.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "KIA_SPORTAGE": {
   "title": "기아 아메리카: 메타플랜트 스포티지 하이브리드 생산 (2026-06-02)",
   "url": "https://www.kiamedia.com/us/en/media/pressreleases/24747/kia-america-and-hyundai-motor-group-metaplant-america-celebrate-production-of-the-2027-kia-sportage",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "KIA_TELL": {
   "title": "기아 조지아: 2027 텔루라이드 생산 개시 (2026-02-24)",
   "url": "https://www.kiamedia.com/us/en/media/pressreleases/24356/kia-georgia-celebrates-trio-of-major-milestones-including-start-of-production-for-2027-kia-telluride",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "KIAGA_HOME": {
   "title": "기아 조지아 홈페이지",
   "url": "https://www.kiageorgia.com/",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "W_KIA": {
   "title": "기아 조지아 생산직 채용 페이지",
   "url": "https://careers.kiageorgia.com/go/Hourly-Production-Careers/9275900/",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "KIA_WORK": {
   "title": "기아 사업장 안내",
   "url": "https://www.kia.com/kr/discover-kia/workplace",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "STEEL_KO": {
   "title": "현대제철 HPLS 기공식 (국문, 2026-09-05)",
   "url": "https://www.hyundaimotorgroup.com/ko/news/hyundai-steel-hpls-electric-arc-furnace-groundbreaking",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "STEEL_EN": {
   "title": "현대제철 루이지애나 제철소 (영문, 2026-09-05)",
   "url": "https://www.hyundaimotorgroup.com/en/news/hyundai-steel-celebrates-louisiana-eaf-steel-mill-project-launch-driving-growth-for-us-manufacturing",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "CPG": {
   "title": "캘리포니아 주행시험장 20주년 (2025-02-12)",
   "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000901",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HATCI": {
   "title": "HATCI 경제효과상 수상 (2024-05-01)",
   "url": "https://www.hyundainews.com/en-us/releases/4135",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "HMC_NET": {
   "title": "현대자동차 글로벌 네트워크 안내 (2026-11-24 열람)",
   "url": "https://www.hyundai.com/worldwide/en/company/hyundai-world-wide",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "J_EU": {
   "title": "현대차그룹 저널: 유럽기술연구소 (2026-05-28)",
   "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-europe-technical-center-engineering-excellence",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "EU_TEST": {
   "title": "현대차그룹 유럽 시험·연구개발 시설 확장 (2025-01-24)",
   "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/hyundai-motor-group-expands-testing-and-r%2526d-facilities-in-europe-to-accelerate-sustainable-innovation-0000000898",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "J_CN": {
   "title": "현대차그룹 저널: 중국연구소 (2026-07-10)",
   "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-china-rnd-center",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "J_IN": {
   "title": "현대차그룹 저널: 인도기술연구소 (2026-03-10)",
   "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-india-technical-research-center",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "J_JP": {
   "title": "현대차그룹 저널: 일본기술연구소 (2026-02-02)",
   "url": "https://www.hyundaimotorgroup.com/ko/story/hyundai-motor-group-japan-technical-research-center",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "KIA_DESIGN": {
   "title": "기아 글로벌 디자인 스튜디오 안내 (2026-11-04)",
   "url": "https://worldwide.kia.com/en/design/design-stories/meet-the-creators",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "KIA_NET": {
   "title": "기아 채용 사이트 글로벌 네트워크 안내 (2026-11-24 열람)",
   "url": "https://career.kia.com/eng/job/aboutKia.kc",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "world"
  },
  "BD_RMAC": {
   "title": "보스턴 다이내믹스 RMAC 개소 (2026-09-21)",
   "url": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "LGES_AUDIT": {
   "title": "LG에너지솔루션 2024 감사보고서",
   "url": "https://www.lgensol.com/upload/file/audit-report/2024_LGES_Audit_Report_Consolidated_FS_ENG%5B1%5D.pdf",
-  "group": "회사 공시·공식 자료"
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
  },
  "TARIFF": {
   "title": "산업통상부: 자동차·부품 등 美 관세 인하 확정 (2025-12-04)",
   "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156733088&pWise=mSub&pWiseSub=C5",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "DOJ": {
   "title": "미국 법무부 조지아 남부지검 (2025-09-05)",
   "url": "https://www.justice.gov/usao-sdga/pr/operation-low-voltage-homeland-security-investigations-executes-federal-search-warrant",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "BLS_SAV": {
   "title": "미국 노동통계국: 서배너 직종별 임금 (2025년 5월 기준)",
   "url": "https://www.bls.gov/regions/southeast/news-release/2026/occupationalemploymentandwages_savannah_20260707.htm",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "BLS_MGM": {
   "title": "미국 노동통계국: 몽고메리 직종별 임금 (2025년 5월 기준)",
   "url": "https://www.bls.gov/regions/southeast/news-release/2026/occupationalemploymentandwages_montgomery_20260709.htm",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "DOL": {
   "title": "미국 노동부: 주별 최저임금",
   "url": "https://www.dol.gov/agencies/whd/minimum-wage/state",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "EIA": {
   "title": "미국 에너지정보청: 전력월보 표 5.6.A (2026년 8월분)",
   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "CEN_BRYAN": {
   "title": "미국 인구조사국: 브라이언 카운티",
   "url": "https://www.census.gov/quickfacts/bryancountygeorgia",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "CEN_TROUP": {
   "title": "미국 인구조사국: 트룹 카운티",
   "url": "https://www.census.gov/quickfacts/fact/table/troupcountygeorgia/PST045224",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "CEN_MGM": {
-  "title": "미국 인구조사국: 몽고메리",
-  "url": "https://www.census.gov/quickfacts/fact/table/montgomerycityalabama,montgomerycountyalabama/PST045225",
-  "group": "정부·공공기관"
+  "title": "미국 인구조사국: 몽고메리 카운티(앨라배마)",
+  "url": "https://www.census.gov/quickfacts/montgomerycountyalabama",
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "GPA": {
   "title": "조지아항만청 (2026-11-10)",
   "url": "https://gaports.com/press-releases/georgia-is-emerging-as-national-center-of-excellence-for-automotive-manufacturing-and-logistics/",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "QS": {
   "title": "조지아 퀵스타트: HMGMA (2024-07)",
   "url": "https://www.georgiaquickstart.org/showcase/hyundai-motor-group-metaplant-america-hmgma/",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "AL_GOV": {
   "title": "앨라배마 주지사실 (2026-10-28)",
   "url": "https://governor.alabama.gov/newsroom/2026/10/governor-ivey-joins-hyundai-to-celebrate-major-investment-in-alabama-manufacturing/",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "AIDT": {
   "title": "앨라배마 AIDT (2024-06)",
   "url": "https://www.aidt.edu/alabama-auto-industrys-rapid-growth/",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "LED": {
   "title": "루이지애나 경제개발청: Hyundai Steel",
   "url": "https://www.opportunitylouisiana.gov/hyundai-steel",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "CEN_LEE": {
   "title": "미국 인구조사국: 리 카운티(앨라배마)",
   "url": "https://www.census.gov/quickfacts/leecountyalabama",
-  "group": "정부·공공기관"
+  "group": "정부·공공기관",
+  "scope": "us"
  },
  "CEN_BUTTS": {
   "title": "미국 인구조사국: 버츠 카운티(조지아)",
-  "url": "https://www.census.gov/quickfacts/buttscountygeorgia",
-  "group": "정부·공공기관"
+  "url": "https://www.census.gov/quickfacts/fact/table/buttscountygeorgia/PST045225",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "CEN_ORANGE": {
+  "title": "미국 인구조사국: 오렌지 카운티(캘리포니아)",
+  "url": "https://www.census.gov/quickfacts/fact/table/orangecountycalifornia/PST045225",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "CEN_SANBERN": {
+  "title": "미국 인구조사국: 샌버너디노 카운티(캘리포니아)",
+  "url": "https://www.census.gov/quickfacts/sanbernardinocountycalifornia",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "CEN_KERN": {
+  "title": "미국 인구조사국: 컨 카운티(캘리포니아)",
+  "url": "https://www.census.gov/quickfacts/fact/table/kerncountycalifornia/PST045225",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "CEN_WASHTENAW": {
+  "title": "미국 인구조사국: 워시트노 카운티(미시간)",
+  "url": "https://www.census.gov/quickfacts/washtenawcountymichigan",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "ACS_DP05": {
+  "title": "미국 인구조사국: 지역사회조사 5개년 인구·주거 추정 (2020~2024년)",
+  "url": "https://data.census.gov/table/ACSDP5Y2024.DP05?g=050XX00US13029",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "BLS_LAUS": {
+  "title": "미국 노동통계국: 카운티별 경제활동인구·실업률 (2025년)",
+  "url": "https://www.bls.gov/lau/laucnty25.xlsx",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "BLS_QCEW": {
+  "title": "미국 노동통계국: 카운티별 고용·임금 총조사 (2025년)",
+  "url": "https://www.bls.gov/cew/additional-resources/open-data/csv-data-slices.htm",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "BLS_UNION": {
+  "title": "미국 노동통계국: 주별 노조 조직률 (2024~2025년)",
+  "url": "https://www.bls.gov/news.release/union2.t05.htm",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "GA_DOR": {
+  "title": "조지아주 세무국: 법인소득세 안내 (2026-11-25 열람)",
+  "url": "https://dor.georgia.gov/taxes/corporate-income-and-net-worth-tax",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "GA_SALES": {
+  "title": "조지아주 세무국: 판매세 안내 (2026-11-25 열람)",
+  "url": "https://dor.georgia.gov/taxes/sales-use-tax",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "GA_DOL": {
+  "title": "조지아주 노동부: 법·규정 자주 묻는 질문 (2026-11-25 열람)",
+  "url": "https://dol.georgia.gov/faqs-individuals/individuals-faqs-laws-and-regulations",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "AL_DOR": {
+  "title": "앨라배마주 세무국: 판매세 안내 (2026-11-25 열람)",
+  "url": "https://www.revenue.alabama.gov/sales-use/sales-tax/",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "AL_TAXSUM": {
+  "title": "앨라배마주 세무국: 기업 세제 요약 (2025-05)",
+  "url": "https://www.revenue.alabama.gov/wp-content/uploads/2025/05/summary.pdf",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "AL_COM": {
+  "title": "앨라배마주 상무부: 사업 여건 안내 (2026-11-25 열람)",
+  "url": "https://www.madeinalabama.com/why-alabama/business-climate/",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "CA_FTB": {
+  "title": "캘리포니아주 세무위원회: 법인세율 안내 (2026-11-25 열람)",
+  "url": "https://www.ftb.ca.gov/file/business/tax-rates.html",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "CA_CDTFA": {
+  "title": "캘리포니아주 조세수수료청: 판매세율 안내 (2026-11-25 열람)",
+  "url": "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "MI_CIT": {
+  "title": "미시간주 재무부: 법인소득세 안내 (2026-11-25 열람)",
+  "url": "https://www.michigan.gov/taxes/business-taxes/cit",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "MI_SALES": {
+  "title": "미시간주 재무부: 판매세 안내 (2026-11-25 열람)",
+  "url": "https://www.michigan.gov/taxes/business-taxes/sales-use-tax",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "MI_LEO": {
+  "title": "미시간주 고용관계위원회: 2025 회계연도 연차보고서",
+  "url": "https://www.michigan.gov/leo/-/media/Project/Websites/leo/Documents/BER20/Annual-Report---FY-2025---2112026-final.pdf",
+  "group": "정부·공공기관",
+  "scope": "us"
+ },
+ "S_HMA25": {
+  "title": "현대 미국법인: 2025년 12월·연간 판매 실적 (2026-01-03)",
+  "url": "https://www.hyundainews.com/assets/applications/original/69712-hyundai-december-2025-salesrelease-10226-final-clean.pdf",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_HMA24": {
+  "title": "현대 미국법인: 2024년 12월·연간 판매 실적 (2025-01-03)",
+  "url": "https://www.hyundainews.com/assets/documents/original/64704-64674HyundaiMotorAmericaReportsAllTimeDecemberQ4and2024SalesRecordsigab.pdf",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_HMA26": {
+  "title": "현대 미국법인: 2026년 11월 판매 실적 (2026-12-01)",
+  "url": "https://www.prnewswire.com/news-releases/hyundai-motor-america-reports-november-2026-sales-302953716.html",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_KIA25": {
+  "title": "기아 아메리카: 2025년 연간 판매 실적 (2026-01-02)",
+  "url": "https://www.kiamedia.com/us/en/media/pressreleases/24209/kia-america-postshighest-ever-annual-sales-in-company-history",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_KIA24": {
+  "title": "기아 아메리카: 2024년 연간 판매 실적 (2025-01-02)",
+  "url": "https://www.kiamedia.com/us/en/media/pressreleases/22986/kia-america-posts-all-time-best-annual-sales-for-the-second-consecutive-year",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_KIA26": {
+  "title": "기아 아메리카: 2026년 11월 판매 실적 (2026-11-30)",
+  "url": "https://www.kiamedia.com/us/en/media/pressreleases/25516/kia-america-achieves-record-november-and-year-to-date-sales",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_GEN23": {
+  "title": "제네시스 미국법인 보도자료: 2023년 판매 (2024-03-08)",
+  "url": "https://www.genesisnewsusa.com/assets/documents/original/4397-4392GENESISCOOCLAUDIAMARQUEZRECOGNIZEDINREUTERSTOP20TRAILBLAZINGWOMENINAUTOMOTIVELIST.pdf",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_GEN24": {
+  "title": "제네시스 미국법인 보도자료: 2024년 판매 (2025-01-14)",
+  "url": "https://www.genesisnewsusa.com/assets/documents/original/4994-TedrosMengisteCOOAppointmentFORRELEASEab.docx",
+  "group": "회사 공시·공식 자료",
+  "scope": "us"
+ },
+ "S_HMC25": {
+  "title": "현대차: 2025년 글로벌 소매 판매 실적 (2026-01-21)",
+  "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001111",
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
+ },
+ "S_HMC26Q3": {
+  "title": "현대차: 2026년 3분기·누계 글로벌 소매 판매 실적 (2026-10-29)",
+  "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001299",
+  "group": "회사 공시·공식 자료",
+  "scope": "both"
  }
 }

@@ -1,6 +1,7 @@
 import { AS_OF, LABOR, POLICIES, SOUTHEAST, TIMELINE } from "@/data/content";
 import { Bullets, PageHead, Panel, SrcLinks } from "@/components/bits";
 import { G } from "@/components/glossary";
+import { ScopeSwitch } from "@/lib/scope";
 import { cn } from "@/lib/utils";
 
 export default function EnvPage() {
@@ -8,7 +9,7 @@ export default function EnvPage() {
   const firstFuture = tl.findIndex((t) => t.future);
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
-      <PageHead title="사업환경" lead="미국에서 자동차 부품 사업을 할 때 영향을 주는 통상, 규제, 인력, 지역 여건을 KOTRA 자료 중심으로 정리했습니다. 각 항목 아래에 내장재 품목에 미치는 영향을 적었습니다." />
+      <PageHead title="사업환경" lead="미국의 통상·규제·인력·지역 여건과 내장재 품목에 미치는 영향 정리" right={<ScopeSwitch withWorld={false} />} />
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {POLICIES.map((p) => (
@@ -21,7 +22,7 @@ export default function EnvPage() {
               <G>{p.body}</G>
             </p>
             <p className="mt-2 rounded-md bg-muted px-2.5 py-2 text-[13px] leading-relaxed">
-              <span className="font-semibold">우리에게는 </span>
+              <span className="font-semibold">(주)용산에는 </span>
               {p.impact}
             </p>
             <div className="mt-auto pt-2">
@@ -40,7 +41,7 @@ export default function EnvPage() {
             <Bullets items={SOUTHEAST} />
           </Panel>
         </div>
-        <Panel title="주요 일정" desc={`기준일 ${AS_OF}. 점선 아래는 발표된 계획이며 아직 일어나지 않은 일입니다.`}>
+        <Panel title="주요 일정" desc={`기준일 ${AS_OF}. 점선 아래는 발표된 계획(미실현)`}>
           <ol className="relative ml-1.5 border-l border-border" data-testid="list-timeline">
             {tl.map((t, i) => (
               <li key={t.date + t.text} className={cn("relative pb-3 pl-4", i === firstFuture && "mt-2 border-t border-dashed border-muted-foreground/50 pt-3")}>

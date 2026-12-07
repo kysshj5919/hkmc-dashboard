@@ -40,8 +40,8 @@ const COUNTY_INFO: Record<string, { label: string; kind: PinKind; region?: strin
   "13029": { label: "브라이언 카운티 · 메타플랜트", kind: "plant", region: "bryan" },
   "13285": { label: "트룹 카운티 · 기아 조지아", kind: "plant", region: "troup" },
   "01101": { label: "몽고메리 카운티 · HMMA", kind: "plant", region: "mgm" },
-  "01081": { label: "리 카운티 · 우리 오펠리카 공장", kind: "ours", region: "lee" },
-  "13035": { label: "버츠 카운티 · 우리 잭슨 공장", kind: "ours", region: "butts" },
+  "01081": { label: "리 카운티 · (주)용산 오펠리카 공장", kind: "ours", region: "lee" },
+  "13035": { label: "버츠 카운티 · (주)용산 잭슨 공장", kind: "ours", region: "butts" },
   "22005": { label: "어센션 패리시 · 루이지애나 제철소", kind: "material" },
 };
 const LABEL_SIDE: Record<string, string> = {
@@ -53,7 +53,7 @@ const LABEL_SIDE: Record<string, string> = {
   "SITE-US-01": "side-left", "ours-opelika": "side-left", "SITE-US-HQ1": "side-left", "SITE-US-RD3": "side-top",
 };
 
-// 수도 자리에 도시 단위 핀이 함께 있는 국가 핀. 확대하면 도시 핀에 자리를 내준다.
+// 수도 자리에 도시 단위 핀이 함께 있는 국가 핀. 확대하면 도시 핀에 자리를 내준다
 const COLOCATED = new Set(["C-KR", "C-CN", "C-IN", "C-ID"]);
 type GeoLabel = { type: "state" | "city" | "sitecountry"; name: string; lat: number; lng: number; minor?: boolean; side?: string };
 const GEO_LABELS: GeoLabel[] = [
@@ -80,7 +80,7 @@ const US_POLYGONS = [...BASE_POLYGONS, ...(geo as any).counties];
 
 type Marker = { type: "pin"; pin: Pin; lat: number; lng: number } | GeoLabel;
 const pinMarker = (pin: Pin): Marker => ({ type: "pin", pin, lat: pin.lat, lng: pin.lng });
-// 국가 핀이 없는 나라는 멀리서 볼 때 점 옆에 나라 이름을 붙인다.
+// 국가 핀이 없는 나라는 멀리서 볼 때 점 옆에 나라 이름을 붙인다
 const SITE_COUNTRY_LABELS: GeoLabel[] = SITE_COUNTRIES.map((c) => ({ type: "sitecountry", name: c.name, lat: c.label[0], lng: c.label[1], side: c.side }));
 const WORLD_MARKERS: Marker[] = [...SITE_COUNTRY_LABELS, ...WORLD_PINS.map(pinMarker)];
 const US_MARKERS: Marker[] = [...GEO_LABELS, ...US_PINS.map(pinMarker)];
@@ -112,7 +112,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
   state.current.onAutoLevel = onAutoLevel;
   state.current.onRequestUS = onRequestUS;
 
-  // 확대 수준 클래스와 자동 레벨 전환을 현재 시점에 맞춘다.
+  // 확대 수준 클래스와 자동 레벨 전환을 현재 시점에 맞춘다
   const settle = () => {
     const g = globeRef.current;
     const host = hostRef.current;
@@ -164,7 +164,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
     const host = hostRef.current!;
     const g = new Globe(host, { animateIn: false, waitForGlobeReady: false });
     globeRef.current = g;
-    // 핀 요소는 한 번만 만들어 두고 레벨이 바뀌어도 다시 쓴다.
+    // 핀 요소는 한 번만 만들어 두고 레벨이 바뀌어도 다시 쓴다
     for (const pin of ALL_PINS) {
       const el = document.createElement("button");
       el.type = "button";
@@ -175,7 +175,7 @@ export const GlobeView = forwardRef<GlobeHandle, Props>(function GlobeView({ lev
       el.setAttribute("aria-label", `${pin.name}, ${pin.place}`);
       const label = pin.id === "C-US" ? "미국 · 이번 달 조사" : pin.short;
       el.innerHTML = `${ICON_SVG[pin.kind]}<span class="pin-label ${LABEL_SIDE[pin.id] ?? ""}"><span class="t">${label}</span><span class="dist"></span></span>`;
-      // 지구본이 같은 클릭을 아래 폴리곤 클릭으로 처리하지 않도록 막는다.
+      // 지구본이 같은 클릭을 아래 폴리곤 클릭으로 처리하지 않도록 막는다
       for (const ev of ["pointerdown", "pointerup", "mousedown", "mouseup"]) el.addEventListener(ev, (e) => e.stopPropagation());
       el.addEventListener("click", (e) => {
         e.stopPropagation();

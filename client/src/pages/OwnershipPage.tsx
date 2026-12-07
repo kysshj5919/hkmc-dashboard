@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
-import { ENTITIES, JV_LABEL, MISMATCH, type Entity, type JvType } from "@/data/content";
-import { PageHead, Panel, SrcLinks } from "@/components/bits";
+import { CircleAlert } from "lucide-react";
+import { ENTITIES, JV_LABEL, type Entity, type JvType } from "@/data/content";
+import { Chip, Diff, HoverPop, PageHead, Panel, SrcLinks } from "@/components/bits";
+import { ScopeSwitch, useScope } from "@/lib/scope";
 import { G } from "@/components/glossary";
 import { cn } from "@/lib/utils";
 
@@ -40,31 +42,57 @@ function OwnBar({ e }: { e: Entity }) {
   );
 }
 
+type Card = { t: string; v: string; d: string; src: string[]; diff?: string };
+const CARDS: Record<"world" | "us", Card[]> = {
+  us: [
+    { t: "미국 완성차 생산법인", v: "3곳 모두 그룹 내부 지분", d: "HMMA는 HMA 100%, 기아 조지아는 Kia America 100%", src: ["HMC_AR", "KIA_AR"] },
+    { t: "그룹 내 합작", v: "메타플랜트 60 : 40", d: "HMA 60%와 기아 측 40%. 현대캐피탈 아메리카는 HMA 80%와 기아 20%", src: ["HMC_AR", "KIA_AR"] },
+    { t: "미국의 외부 합작", v: "배터리 · 철강 · 자율주행", d: "HL-GA는 LG에너지솔루션 50%, 루이지애나 제철소는 포스코 20%", src: ["LGES_AUDIT", "STEEL_KO"] },
+  ],
+  world: [
+    { t: "현지 기업과 합작한 공장", v: "중국 · 베트남", d: "북경현대 50%, 강소열달기아 50%, 베트남 HTMV 50%", src: ["HMC_AR", "KIA_AR"] },
+    { t: "현대차의 기아 지분", v: "35.17%", d: "현대차가 기아의 최대주주. 두 회사 모두 한국 상장사", src: ["HMC_AR"], diff: "kia-stake" },
+    { t: "현지 상장 법인", v: "인도 HMI 82.5%", d: "현대차 인도법인은 현지 증시 상장사. 나머지 지분은 시장 유통", src: ["HMC_AR"] },
+  ],
+};
+const NOTES: Record<"world" | "us", string[]> = {
+  us: [
+    "지분율은 2025 사업보고서 기준. HL-GA는 2024-12-31 기준 감사보고서, 루이지애나 제철소는 2026년 1월 출자 개시 기준",
+    "막대의 빗금은 공시에서 나머지 주주를 확인하지 못한 부분",
+    "현대제철 등 다른 계열사 법인은 지분 구조 참고용. 거점 비교에는 현대차·기아 거점만 포함",
+  ],
+  world: [
+    "지분율은 2025 사업보고서 기준",
+    "지분이 50%여도 연결 실적에 들어가는 곳(베트남)과 들어가지 않는 곳(중국)이 있음. 생산량 합계를 볼 때 구분 필요",
+    "막대의 빗금은 공시에서 나머지 주주를 확인하지 못한 부분",
+  ],
+};
+const LEAD: Record<"world" | "us", string> = {
+  us: "미국 법인별 주주와 지분율, 합작 여부 정리. 완성차 생산법인 3곳은 모두 그룹 내부 지분",
+  world: "미국 외 법인별 주주와 지분율, 현지 합작 여부 정리. 현지 기업과 합작한 완성차 공장은 중국과 베트남",
+};
+
 export default function OwnershipPage() {
-  const [scope, setScope] = useState<"us" | "world" | "all">("us");
+  const { scope } = useScope();
   const [jv, setJv] = useState<JvType | "all">("all");
-  const rows = useMemo(
-    () => ENTITIES.filter((e) => (scope === "all" || (scope === "us") === e.us) && (jv === "all" || e.jv === jv)),
-    [scope, jv],
-  );
-  const scoped = ENTITIES.filter((e) => scope === "all" || (scope === "us") === e.us);
+  const scoped = useMemo(() => ENTITIES.filter((e) => (scope === "us") === e.us), [scope]);
+  const rows = useMemo(() => scoped.filter((e) => jv === "all" || e.jv === jv), [scoped, jv]);
   const counts = (Object.keys(JV_LABEL) as JvType[]).map((k) => ({ k, n: scoped.filter((e) => e.jv === k).length }));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
-      <PageHead title="지분 구조" lead="법인마다 누가 얼마를 갖고 있는지, 현지 기업과 합작한 곳인지 정리했습니다. 미국 생산법인은 모두 그룹 내부 지분이고, 현지 기업과 합작한 완성차 공장은 중국과 베트남에 있습니다." />
+      <PageHead title="지분 구조" lead={LEAD[scope]} right={<ScopeSwitch />} />
 
       <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        {[
-          { t: "미국 완성차 생산법인", v: "3곳 모두 그룹 내부 지분", d: "HMMA는 HMA 100%, 메타플랜트는 HMA 60%와 기아 측 40%, 기아 조지아는 Kia America 100%", src: ["HMC_AR", "KIA_AR"] },
-          { t: "현지 기업과 합작한 공장", v: "중국 · 베트남", d: "북경현대 50%, 강소열달기아 50%, 베트남 HTMV 50%", src: ["HMC_AR", "KIA_AR"] },
-          { t: "미국의 외부 합작", v: "배터리 · 철강 · 자율주행", d: "HL-GA는 LG에너지솔루션 50%, 루이지애나 제철소는 포스코 20%", src: ["LGES_AUDIT", "STEEL_KO"] },
-        ].map((c) => (
-          <div key={c.t} className="rounded-lg border border-card-border bg-card p-4">
+        {CARDS[scope].map((c) => (
+          <div key={c.t} className="rounded-lg border border-card-border bg-card p-4" data-testid={`card-own-${c.t}`}>
             <div className="text-xs text-muted-foreground">
               <G max={1}>{c.t}</G>
             </div>
-            <div className="mt-0.5 text-base font-semibold leading-snug">{c.v}</div>
+            <div className="mt-0.5 flex items-center gap-1 text-base font-semibold leading-snug">
+              {c.v}
+              <Diff id={c.diff} />
+            </div>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{c.d}</p>
             <SrcLinks src={c.src} className="mt-1" />
           </div>
@@ -73,32 +101,33 @@ export default function OwnershipPage() {
 
       <Panel
         title="법인별 지분"
-        desc="막대 한 줄이 지분 100%입니다. 주황색은 그룹 밖 주주, 빗금은 공시에서 확인하지 못한 부분입니다."
+        desc="막대 한 줄이 지분 100%. 주황색은 그룹 밖 주주, 빗금은 공시에서 확인하지 못한 부분"
         right={
-          <div role="group" aria-label="지역 필터" className="flex rounded-md border border-border p-0.5">
-            {([["us", "미국"], ["world", "미국 외"], ["all", "전체"]] as const).map(([k, l]) => (
-              <button key={k} type="button" aria-pressed={scope === k} onClick={() => setScope(k)} data-testid={`button-scope-${k}`} className={cn("h-10 rounded px-3 text-[13px] font-medium", scope === k ? "bg-primary text-primary-foreground" : "hover-elevate")}>
-                {l}
-              </button>
-            ))}
-          </div>
+          <HoverPop label="읽을 때 주의할 점" testid="button-ownership-notes" width={320} className="h-10 w-10 border border-border" icon={<CircleAlert className="h-5 w-5" aria-hidden />}>
+            <div className="text-[13px] font-semibold">읽을 때 주의할 점</div>
+            <ul className="mt-1.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed">
+              {NOTES[scope].map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </HoverPop>
         }
       >
         <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="합작 유형 필터">
-          <FilterChip on={jv === "all"} onClick={() => setJv("all")} testid="button-jv-all">
+          <Chip on={jv === "all"} onClick={() => setJv("all")} testid="button-jv-all">
             전체 <span className="num">{scoped.length}</span>
-          </FilterChip>
+          </Chip>
           {counts.map(({ k, n }) => (
-            <FilterChip key={k} on={jv === k} onClick={() => setJv(jv === k ? "all" : k)} testid={`button-jv-${k}`} title={JV_DESC[k]}>
+            <Chip key={k} on={jv === k} onClick={() => setJv(jv === k ? "all" : k)} testid={`button-jv-${k}`} title={JV_DESC[k]}>
               <span className="h-2.5 w-2.5 rounded-sm" style={{ background: JV_COLOR[k] }} aria-hidden />
               {JV_LABEL[k]} <span className="num">{n}</span>
-            </FilterChip>
+            </Chip>
           ))}
         </div>
         {jv !== "all" && <p className="mb-3 text-xs text-muted-foreground">{JV_LABEL[jv]}: {JV_DESC[jv]}</p>}
 
         {rows.length === 0 ? (
-          <p className="py-8 text-center text-[13px] text-muted-foreground">조건에 맞는 법인이 없습니다. 필터를 바꿔 보세요.</p>
+          <p className="py-8 text-center text-[13px] text-muted-foreground">조건에 맞는 법인 없음. 필터 변경 필요</p>
         ) : (
           <ul className="divide-y divide-border" data-testid="list-entities">
             {rows.map((e) => (
@@ -106,6 +135,7 @@ export default function OwnershipPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <h3 className="text-[13px] font-semibold leading-snug">{e.name}</h3>
+                    <Diff id={e.diff} />
                     <span className="rounded px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-white" style={{ background: JV_COLOR[e.jv] }}>
                       {JV_LABEL[e.jv]}
                     </span>
@@ -123,27 +153,6 @@ export default function OwnershipPage() {
         )}
       </Panel>
 
-      <Panel title="읽을 때 주의할 점" className="mt-4">
-        <ul className="space-y-2 text-[13px] leading-relaxed">
-          <li>
-            <G>지분율은 2025 사업보고서 기준이며, HL-GA는 2024-12-31 기준 감사보고서, 루이지애나 제철소는 2026년 1월 출자 개시 기준입니다.</G>
-          </li>
-          <li>
-            현대차의 기아 지분율은 자료마다 다릅니다. {MISMATCH[0].a}, {MISMATCH[0].b}. 이 대시보드는 사업보고서 값을 씁니다. <SrcLinks src={MISMATCH[0].src} />
-          </li>
-          <li>
-            <G>지분이 50%여도 연결 실적에 들어가는 곳(베트남)과 들어가지 않는 곳(중국)이 있습니다. 생산량 합계를 볼 때 구분해야 합니다.</G>
-          </li>
-        </ul>
-      </Panel>
     </div>
-  );
-}
-
-function FilterChip({ children, on, onClick, testid, title }: { children: React.ReactNode; on: boolean; onClick: () => void; testid: string; title?: string }) {
-  return (
-    <button type="button" aria-pressed={on} onClick={onClick} data-testid={testid} title={title} className={cn("flex h-10 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium", on ? "border-primary bg-accent text-accent-foreground" : "border-border hover-elevate")}>
-      {children}
-    </button>
   );
 }

@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
-import { BatteryCharging, Building2, Factory, FlaskConical, Globe2, Star } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
+import * as PopoverPrimitive from "@radix-ui/react-popover";
+import { BatteryCharging, Building2, CircleAlert, Factory, FlaskConical, Globe2, Star } from "lucide-react";
 import { SOURCES } from "@/lib/sources";
-import type { Bullet, Fact, PinKind, Src } from "@/data/content";
+import { DIFFS, type Bullet, type Fact, type PinKind, type Src } from "@/data/content";
 import { G } from "@/components/glossary";
 import { cn } from "@/lib/utils";
 
@@ -57,9 +58,87 @@ export function SrcLinks({ src, className }: { src?: Src; className?: string }) 
   );
 }
 
-export function Panel({ title, desc, children, className, right }: { title?: string; desc?: ReactNode; children: ReactNode; className?: string; right?: ReactNode }) {
+/** 마우스를 올리거나 누르면 열리는 말풍선. 포커스로도 열린다. */
+export function HoverPop({ label, testid, children, icon, className, width = 288 }: { label: string; testid: string; children: ReactNode; icon?: ReactNode; className?: string; width?: number }) {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const show = () => {
+    window.clearTimeout(timer.current);
+    setOpen(true);
+  };
+  const hideSoon = () => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(false), 140);
+  };
   return (
-    <section className={cn("rounded-lg border border-card-border bg-card p-4", className)}>
+    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+      <PopoverPrimitive.Anchor asChild>
+        <button
+          type="button"
+          aria-label={label}
+          aria-expanded={open}
+          data-testid={testid}
+          onMouseEnter={show}
+          onMouseLeave={hideSoon}
+          onFocus={show}
+          onBlur={hideSoon}
+          onClick={(e) => {
+            e.stopPropagation();
+            show();
+          }}
+          className={cn("inline-grid h-6 w-6 shrink-0 place-items-center rounded-full align-middle hover-elevate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+          style={{ color: "var(--warn)" }}
+        >
+          {icon ?? <CircleAlert className="h-4 w-4" aria-hidden />}
+        </button>
+      </PopoverPrimitive.Anchor>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          side="top"
+          align="center"
+          sideOffset={6}
+          collisionPadding={10}
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+          onMouseEnter={show}
+          onMouseLeave={hideSoon}
+          data-testid={`${testid}-pop`}
+          className="z-50 rounded-md border border-border bg-popover p-3 text-popover-foreground shadow-lg outline-none"
+          style={{ width, maxWidth: "calc(100vw - 20px)" }}
+        >
+          {children}
+          <PopoverPrimitive.Arrow className="fill-[hsl(var(--popover))]" />
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  );
+}
+
+/** 자료끼리 값이 다른 항목 표시 */
+export function Diff({ id, className }: { id?: string; className?: string }) {
+  const d = id ? DIFFS[id] : undefined;
+  if (!d) return null;
+  return (
+    <HoverPop label={`${d.title}: 자료마다 다른 값 보기`} testid={`diff-${id}`} className={className}>
+      <div className="text-xs font-semibold text-muted-foreground">자료마다 값이 다른 항목</div>
+      <div className="mt-0.5 text-[13px] font-semibold leading-snug">{d.title}</div>
+      <dl className="mt-2 space-y-1.5">
+        {d.rows.map((r) => (
+          <div key={r.from} className="flex items-baseline justify-between gap-3 border-b border-border pb-1.5 text-[13px]">
+            <dt className="text-xs text-muted-foreground">{r.from}</dt>
+            <dd className="num shrink-0 text-right font-semibold">{r.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs leading-relaxed">{d.use}</p>
+      <SrcLinks src={d.src} className="mt-1" />
+    </HoverPop>
+  );
+}
+
+export function Panel({ title, desc, children, className, right, id }: { title?: string; desc?: ReactNode; children: ReactNode; className?: string; right?: ReactNode; id?: string }) {
+  return (
+    <section id={id} className={cn("scroll-mt-4 rounded-lg border border-card-border bg-card p-4", className)}>
       {(title || right) && (
         <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
@@ -80,7 +159,10 @@ export function Kpi({ f, testid }: { f: Fact; testid?: string }) {
       <div className="text-xs text-muted-foreground">
         <G max={1}>{f.label}</G>
       </div>
-      <div className="num mt-0.5 text-base font-semibold leading-tight">{f.value}</div>
+      <div className="num mt-0.5 flex items-center gap-1 text-base font-semibold leading-tight">
+        {f.value}
+        <Diff id={f.diff} />
+      </div>
       {f.note && <div className="mt-0.5 text-xs leading-snug text-muted-foreground">{f.note}</div>}
       <SrcLinks src={f.src} className="mt-1" />
     </div>
@@ -116,6 +198,7 @@ export function Facts({ items }: { items: Fact[] }) {
           <dt className="text-muted-foreground">{f.label}</dt>
           <dd>
             <span className="num font-medium">{f.value}</span>
+            <Diff id={f.diff} className="ml-1" />
             {f.note && <span className="block text-xs text-muted-foreground">{f.note}</span>}
             <SrcLinks src={f.src} />
           </dd>
@@ -137,11 +220,23 @@ export function HBar({ value, max, color = "hsl(var(--primary))", marker, label 
   );
 }
 
-export function PageHead({ title, lead }: { title: string; lead: string }) {
+export function PageHead({ title, lead, right }: { title: string; lead: string; right?: ReactNode }) {
   return (
-    <div className="mb-4">
-      <h1 className="text-xl font-semibold leading-tight">{title}</h1>
-      <p className="mt-1 max-w-3xl text-[13px] text-muted-foreground">{lead}</p>
+    <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+      <div className="min-w-0 flex-1 basis-64">
+        <h1 className="text-xl font-semibold leading-tight">{title}</h1>
+        <p className="mt-1 max-w-3xl text-[13px] text-muted-foreground">{lead}</p>
+      </div>
+      {right}
     </div>
+  );
+}
+
+/** 표 위에 놓는 작은 선택 칩 */
+export function Chip({ children, on, onClick, testid, title }: { children: ReactNode; on: boolean; onClick: () => void; testid: string; title?: string }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={onClick} data-testid={testid} title={title} className={cn("flex h-10 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium", on ? "border-primary bg-accent text-accent-foreground" : "border-border hover-elevate")}>
+      {children}
+    </button>
   );
 }

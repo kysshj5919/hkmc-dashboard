@@ -1,19 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Minus, Plus, RotateCcw } from "lucide-react";
-import { ALL_PINS, KIND_LABEL, type PinKind } from "@/data/content";
+import { ALL_PINS, KIND_LABEL, type Fact, type PinKind } from "@/data/content";
 import { GlobeView, VIEWS, type GlobeHandle, type Level } from "@/components/GlobeView";
 import { DetailPanel } from "@/components/DetailPanel";
 import { SiteList } from "@/components/SiteList";
-import { KindDot, SrcLinks } from "@/components/bits";
+import { Diff, KindDot, SrcLinks } from "@/components/bits";
+import { ScopeSwitch, useScope } from "@/lib/scope";
 import { G } from "@/components/glossary";
 import { cn } from "@/lib/utils";
 
-const HEADLINE = [
-  { label: "2025년 미국 3개 공장 생산", value: "782,320대", note: "HMMA · 기아 조지아 · 메타플랜트", src: ["HMC_AR", "KIA_AR"] },
-  { label: "메타플랜트 가동률", value: "65.3%", note: "2028년 총 50만 대 체제 목표", src: ["HMC_AR", "CEO25"] },
-  { label: "북미 현지 조달 비중 목표", value: "80%", note: "기존 목표 60%에서 상향 · 2030년", src: ["CEO26"] },
-  { label: "한국산 자동차·부품 관세", value: "15%", note: "2025-11-01 소급 적용", src: ["TARIFF"] },
-];
+const HEADLINE: Record<Level, Fact[]> = {
+  world: [
+    { label: "2025년 생산 거점 14곳 생산", value: "6,698,833대", note: "현대차·기아 연결 공장 합계", src: ["HMC_AR", "KIA_AR"] },
+    { label: "현대차 2025년 글로벌 판매", value: "4,108,605대", note: "소매 · 전년 대비 +2%", src: ["S_HMC25"] },
+    { label: "기아 2025년 글로벌 판매", value: "309만 7천 대", note: "현지 판매 · 전년 대비 +3.6%", src: ["KIA_AR"] },
+    { label: "현대차의 기아 지분", value: "35.17%", note: "현대차가 기아의 최대주주", src: ["HMC_AR"], diff: "kia-stake" },
+  ],
+  us: [
+    { label: "2025년 미국 판매", value: "1,836,172대", note: "현대·제네시스 984,017 + 기아 852,155", src: ["S_HMC25", "S_KIA25"] },
+    { label: "2025년 미국 3개 공장 생산", value: "782,320대", note: "미국 판매 대비 42.6%", src: ["HMC_AR", "KIA_AR"] },
+    { label: "메타플랜트 가동률", value: "65.3%", note: "2028년 총 50만 대 목표", src: ["HMC_AR", "CEO25"], diff: "hmgma-cap" },
+    { label: "한국산 자동차·부품 관세", value: "15%", note: "북미 현지 조달 목표 80%(2030년)", src: ["TARIFF", "CEO26"] },
+  ],
+};
 const LEGEND: PinKind[] = ["ours", "plant", "material", "rd", "hq"];
 const US_VIEWS = [
   { id: "southeast", label: "동남부" },
@@ -22,16 +31,20 @@ const US_VIEWS = [
 ];
 
 export default function MapPage({ active }: { active: boolean }) {
-  const [level, setLevel] = useState<Level>("world");
+  const { scope, setScope, pendingPin, clearPendingPin } = useScope();
+  const level: Level = scope;
+  const setLevel = setScope;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const globe = useRef<GlobeHandle>(null);
   const detailRef = useRef<HTMLDivElement>(null);
+  const shown = useRef<Level>(level);
 
   const select = useCallback((id: string) => {
     const pin = ALL_PINS.find((p) => p.id === id);
     if (!pin) return;
     setSelectedId(id);
+    shown.current = pin.level;
     setLevel(pin.level);
     setListOpen(false);
     globe.current?.fly({ lat: pin.lat, lng: pin.lng, altitude: pin.flyAlt ?? 0.3 }, 1000);
@@ -39,18 +52,41 @@ export default function MapPage({ active }: { active: boolean }) {
       detailRef.current.scrollTop = 0;
       if (window.matchMedia("(max-width: 1023px)").matches) setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
     }
-  }, []);
+  }, [setLevel]);
 
   const changeLevel = useCallback((next: Level) => {
+    shown.current = next;
     setLevel(next);
     setSelectedId((cur) => (ALL_PINS.find((p) => p.id === cur)?.level === next ? cur : null));
     globe.current?.fly(next === "us" ? VIEWS.southeast : VIEWS.world, 1200);
-  }, []);
+  }, [setLevel]);
 
   const autoLevel = useCallback((next: Level) => {
+    shown.current = next;
     setLevel(next);
     setSelectedId((cur) => (ALL_PINS.find((p) => p.id === cur)?.level === next ? cur : null));
-  }, []);
+  }, [setLevel]);
+
+  // 다른 탭에서 범위를 바꾸고 돌아오면 지구본 시점을 맞춘다
+  useEffect(() => {
+    if (!active) return;
+    if (pendingPin) {
+      const id = pendingPin;
+      shown.current = ALL_PINS.find((p) => p.id === id)?.level ?? level;
+      // 예약을 먼저 지우면 다시 그려지면서 타이머가 취소되므로, 핀을 연 뒤에 지운다
+      const t = window.setTimeout(() => {
+        select(id);
+        clearPendingPin();
+      }, 60);
+      return () => window.clearTimeout(t);
+    }
+    if (shown.current !== level) {
+      shown.current = level;
+      setSelectedId((cur) => (ALL_PINS.find((p) => p.id === cur)?.level === level ? cur : null));
+      const t = window.setTimeout(() => globe.current?.fly(level === "us" ? VIEWS.southeast : VIEWS.world, 900), 60);
+      return () => window.clearTimeout(t);
+    }
+  }, [active, level, pendingPin, clearPendingPin, select]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -64,13 +100,16 @@ export default function MapPage({ active }: { active: boolean }) {
     <div className="flex min-h-full flex-col lg:h-full lg:min-h-0">
       {/* 핵심 숫자 */}
       <ul className="grid grid-cols-2 border-b border-border bg-card lg:grid-cols-4" aria-label="핵심 숫자">
-        {HEADLINE.map((h, i) => (
+        {HEADLINE[level].map((h, i) => (
           <li key={h.label} className={cn("border-border px-4 py-2.5", i % 2 === 0 ? "border-r" : "lg:border-r", i < 2 && "border-b lg:border-b-0", i === 3 && "lg:border-r-0")} data-testid={`headline-${i}`}>
             <div className="text-xs text-muted-foreground">
               <G max={1}>{h.label}</G>
             </div>
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="num text-lg font-semibold leading-tight">{h.value}</span>
+              <span className="num flex items-center gap-1 text-lg font-semibold leading-tight">
+                {h.value}
+                <Diff id={h.diff} />
+              </span>
               <span className="text-xs text-muted-foreground">{h.note}</span>
             </div>
             <SrcLinks src={h.src} />
@@ -89,20 +128,7 @@ export default function MapPage({ active }: { active: boolean }) {
           <GlobeView ref={globe} level={level} selectedId={selectedId} active={active} onSelect={select} onAutoLevel={autoLevel} onRequestUS={() => changeLevel("us")} />
 
           <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-start gap-2">
-            <div role="group" aria-label="지도 범위" className="pointer-events-auto flex rounded-md border border-border bg-card p-0.5 shadow-sm">
-              {(["world", "us"] as Level[]).map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  aria-pressed={level === l}
-                  onClick={() => changeLevel(l)}
-                  data-testid={`button-level-${l}`}
-                  className={cn("h-10 rounded px-3.5 text-sm font-semibold", level === l ? "bg-primary text-primary-foreground" : "text-foreground hover-elevate")}
-                >
-                  {l === "world" ? "세계" : "미국"}
-                </button>
-              ))}
-            </div>
+            <ScopeSwitch onChange={changeLevel} className="pointer-events-auto" />
             {level === "us" && (
               <div role="group" aria-label="미국 지도 바로가기" className="pointer-events-auto flex rounded-md border border-border bg-card p-0.5 shadow-sm">
                 {US_VIEWS.map((v) => (

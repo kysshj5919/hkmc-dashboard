@@ -4,17 +4,21 @@ import { KIND_LABEL, US_PINS, WORLD_PINS, type Pin } from "@/data/content";
 import { KindDot } from "@/components/bits";
 import { cn } from "@/lib/utils";
 
-const US_ORDER = ["우리 회사", "조지아", "앨라배마", "루이지애나", "캘리포니아", "미시간"];
+const US_ORDER = ["(주)용산", "조지아", "앨라배마", "루이지애나", "캘리포니아", "미시간"];
 const WORLD_ORDER = ["북미", "아시아태평양", "인도·중동·아프리카", "유럽", "중국", "중남미"];
+/** 이번 달 조사국은 위 구역에 도시 단위로 나오므로 세계 목록에서는 국가 핀을 뺀다 */
+const FOCUS_COUNTRY_PINS = ["C-US"];
 
 export function SiteList({ selectedId, onSelect }: { selectedId: string | null; onSelect: (id: string) => void }) {
   const [q, setQ] = useState("");
-  const groups = useMemo(() => {
+  const blocks = useMemo(() => {
     const k = q.trim().toLowerCase();
     const match = (p: Pin) => !k || [p.name, p.short, p.place, p.group, p.country ?? "", KIND_LABEL[p.kind]].some((s) => s.toLowerCase().includes(k));
-    const build = (pins: Pin[], order: string[], prefix: string) =>
-      order.map((g) => ({ title: g === "우리 회사" ? g : `${prefix}${g}`, pins: pins.filter((p) => p.group === g && match(p)) })).filter((g) => g.pins.length);
-    return [...build(US_PINS, US_ORDER, "미국 · "), ...build(WORLD_PINS, WORLD_ORDER, "세계 · ")];
+    const build = (pins: Pin[], order: string[]) => order.map((g) => ({ title: g, pins: pins.filter((p) => p.group === g && match(p)) })).filter((g) => g.pins.length);
+    return [
+      { id: "focus", title: "이번 달 조사국 · 미국", desc: "도시 단위 상세 조사", groups: build(US_PINS, US_ORDER) },
+      { id: "world", title: "세계 공통 자료", desc: "국가 단위 · 본부·연구개발 거점", groups: build(WORLD_PINS.filter((p) => !FOCUS_COUNTRY_PINS.includes(p.id)), WORLD_ORDER) },
+    ].filter((b) => b.groups.length);
   }, [q]);
 
   return (
@@ -37,33 +41,43 @@ export function SiteList({ selectedId, onSelect }: { selectedId: string | null; 
         </div>
       </div>
       <nav aria-label="거점 목록" className="scroll-y min-h-0 flex-1 px-2 py-2">
-        {groups.length === 0 && <p className="px-2 py-6 text-center text-[13px] text-muted-foreground">검색 결과가 없습니다. 도시나 주 이름으로 다시 찾아보세요.</p>}
-        {groups.map((g) => (
-          <div key={g.title} className="mb-3">
-            <h3 className="px-2 pb-1 text-xs font-semibold text-muted-foreground">{g.title}</h3>
-            <ul>
-              {g.pins.map((p) => (
-                <li key={p.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(p.id)}
-                    aria-current={selectedId === p.id ? "true" : undefined}
-                    data-testid={`button-site-${p.id}`}
-                    className={cn(
-                      "flex min-h-11 w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover-elevate",
-                      selectedId === p.id && "bg-accent text-accent-foreground",
-                    )}
-                  >
-                    <KindDot kind={p.kind} size={20} />
-                    <span className="min-w-0">
-                      <span className="block truncate text-[13px] font-medium leading-tight">{p.level === "world" ? p.name : p.name.replace(/\s*\(.*\)$/, "")}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{p.kind === "country" ? p.summary : p.place.replace(/\s*\(.*\)$/, "")}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {blocks.length === 0 && <p className="px-2 py-6 text-center text-[13px] text-muted-foreground">검색 결과 없음. 도시나 주 이름으로 재검색</p>}
+        {blocks.map((b, bi) => (
+          <section key={b.id} data-testid={`list-block-${b.id}`} className={cn(bi > 0 && "mt-3 border-t-2 border-dashed border-muted-foreground/40 pt-3")}>
+            <div className={cn("mb-2 rounded-md px-2 py-1.5", b.id === "focus" ? "bg-[color:color-mix(in_srgb,var(--k-ours)_10%,transparent)]" : "bg-muted")}>
+              <h3 className="text-[13px] font-semibold leading-tight" style={b.id === "focus" ? { color: "var(--k-ours)" } : undefined}>
+                {b.title}
+              </h3>
+              <p className="text-xs text-muted-foreground">{b.desc}</p>
+            </div>
+            {b.groups.map((g) => (
+              <div key={g.title} className="mb-3">
+                <h4 className="px-2 pb-1 text-xs font-semibold text-muted-foreground">{g.title}</h4>
+                <ul>
+                  {g.pins.map((p) => (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        onClick={() => onSelect(p.id)}
+                        aria-current={selectedId === p.id ? "true" : undefined}
+                        data-testid={`button-site-${p.id}`}
+                        className={cn(
+                          "flex min-h-11 w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left hover-elevate",
+                          selectedId === p.id && "bg-accent text-accent-foreground",
+                        )}
+                      >
+                        <KindDot kind={p.kind} size={20} />
+                        <span className="min-w-0">
+                          <span className="block truncate text-[13px] font-medium leading-tight">{p.level === "world" ? p.name : p.name.replace(/\s*\(.*\)$/, "")}</span>
+                          <span className="block truncate text-xs text-muted-foreground">{p.kind === "country" ? p.summary : p.place.replace(/\s*\(.*\)$/, "")}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
         ))}
       </nav>
     </div>

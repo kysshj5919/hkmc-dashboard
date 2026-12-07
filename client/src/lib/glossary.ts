@@ -14,7 +14,7 @@ const KEYS: Key[] = TERMS.flatMap((t) => [t.term, ...t.aliases].map((raw) => ({ 
 const BY_KEY = new Map<string, Term>();
 for (const k of KEYS) if (!BY_KEY.has(k.key)) BY_KEY.set(k.key, k.term);
 
-// 질문에서 뜻을 묻는 말꼬리를 떼어 낸다.
+// 질문에서 뜻을 묻는 말꼬리를 떼어 낸다
 const TAIL =
   /(이|가|은|는|을|를|의|이란|란)?\s*(뜻|의미|정의)?\s*(이|가|은|는)?\s*(뭐야|뭐예요|뭐에요|뭔가요|뭐지|뭔지|무엇인가요|무엇|뭐임|알려줘|알려주세요|설명해줘|설명해 주세요|설명|찾아줘|검색)?\s*$/;
 
@@ -31,7 +31,7 @@ export function lookup(input: string): Lookup {
     const hit = BY_KEY.get(norm(c));
     if (hit) return { kind: "hit", term: hit };
   }
-  // 문장 안에 용어가 들어 있는 경우: 가장 긴 용어를 고른다.
+  // 문장 안에 용어가 들어 있는 경우: 가장 긴 용어를 고른다
   const nq = norm(q0);
   const inside = KEYS.filter((k) => k.key.length >= 2 && nq.includes(k.key) && (!isAscii(k.raw) || asciiBoundary(q0, k.raw))).sort(
     (a, b) => b.key.length - a.key.length,
@@ -63,7 +63,7 @@ function asciiBoundary(text: string, word: string): boolean {
   return false;
 }
 
-// 본문 자동 밑줄용. 너무 흔한 말은 제외한다.
+// 본문 자동 밑줄용. 너무 흔한 말은 제외한다
 const SKIP = new Set(["법인", "연결", "모듈", "지분", "생산", "투자", "관세", "협력사", "시급", "내장재", "미확인", "연식", "전기차", "하이브리드", "카운티", "증설", "메타플랜트", "HMMA", "HMGMA", "HATCI", "HKMC", "HPLS", "HL-GA", "HMA", "HMNA", "교대", "재단", "관세"].map(norm));
 const MARK_KEYS = KEYS.filter((k) => k.key.length >= 2 && !SKIP.has(k.key) && k.raw.length >= 2).sort((a, b) => b.raw.length - a.raw.length);
 

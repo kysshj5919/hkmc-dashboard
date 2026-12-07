@@ -8,6 +8,7 @@ import ComparePage from "@/pages/ComparePage";
 import EnvPage from "@/pages/EnvPage";
 import InsightsPage from "@/pages/InsightsPage";
 import SourcesPage from "@/pages/SourcesPage";
+import { ScopeProvider } from "@/lib/scope";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -16,7 +17,7 @@ const TABS = [
   { href: "/compare", label: "거점 비교" },
   { href: "/environment", label: "사업환경" },
   { href: "/insights", label: "시사점" },
-  { href: "/sources", label: "출처·유의사항" },
+  { href: "/sources", label: "출처" },
 ];
 
 function Logo() {
@@ -41,7 +42,7 @@ function Shell() {
             <Logo />
             <span className="text-[15px] font-semibold leading-tight">HKMC 글로벌 거점 대시보드</span>
           </Link>
-          <span className="rounded border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground">{ISSUE}</span>
+          <span className="hidden rounded border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground min-[480px]:inline-block">{ISSUE}</span>
           <span className="num ml-auto hidden text-xs text-muted-foreground lg:order-last lg:block">기준일 {AS_OF}</span>
           <nav aria-label="주요 메뉴" className="-mx-4 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-3 lg:mx-0 lg:ml-2 lg:w-auto lg:px-0" style={{ scrollbarWidth: "none" }}>
             {TABS.map((t) => (
@@ -76,8 +77,8 @@ function Shell() {
               <Route path="/sources" component={SourcesPage} />
               <Route>
                 <div className="mx-auto max-w-xl px-4 py-16 text-center">
-                  <h1 className="text-xl font-semibold">페이지를 찾을 수 없습니다</h1>
-                  <p className="mt-2 text-[13px] text-muted-foreground">주소가 바뀌었거나 없는 화면입니다.</p>
+                  <h1 className="text-xl font-semibold">페이지를 찾을 수 없음</h1>
+                  <p className="mt-2 text-[13px] text-muted-foreground">주소가 바뀌었거나 없는 화면임</p>
                   <Link href="/" className="mt-4 inline-flex h-11 items-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground">
                     지도로 돌아가기
                   </Link>
@@ -94,9 +95,11 @@ function Shell() {
 export default function App() {
   return (
     <Router hook={useHashLocation}>
-      <GlossaryProvider>
-        <Shell />
-      </GlossaryProvider>
+      <ScopeProvider>
+        <GlossaryProvider>
+          <Shell />
+        </GlossaryProvider>
+      </ScopeProvider>
     </Router>
   );
 }

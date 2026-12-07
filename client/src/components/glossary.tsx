@@ -130,7 +130,7 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
             <BookOpenText className="h-4 w-4 text-primary" aria-hidden />
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-semibold leading-tight">용어 도우미</h2>
-              <p className="text-xs text-muted-foreground">사전에 등록된 {TERMS.length}개 용어의 뜻을 찾아 줍니다</p>
+              <p className="text-xs text-muted-foreground">사전에 등록된 {TERMS.length}개 용어 뜻 검색</p>
             </div>
             <button
               type="button"
@@ -145,7 +145,7 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
 
           <div ref={listRef} className="scroll-y flex-1 space-y-3 px-4 py-3" aria-live="polite">
             <div className="rounded-md bg-muted px-3 py-2.5 text-[13px] leading-relaxed">
-              모르는 단어를 입력하거나, 본문에서 점선 밑줄이 그어진 단어를 누르세요. 사전에 없는 단어는 뜻을 지어내지 않고 없다고 알려 드립니다.
+              모르는 단어 입력 또는 본문의 점선 밑줄 단어 클릭. 사전에 없는 단어는 뜻을 지어내지 않고 없다고 안내
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {STARTERS.map((s) => (
                   <Chip key={s} onClick={() => ask(s)} testid={`chip-starter-${s}`}>
@@ -183,7 +183,7 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
                 </article>
               ) : m.kind === "many" ? (
                 <div key={m.id} className="rounded-lg rounded-bl-sm border border-border bg-background px-3 py-2.5 text-[13px]">
-                  "{m.query}"와 관련된 용어가 {m.terms.length}개 있습니다. 하나를 고르세요.
+                  "{m.query}"와 관련된 용어가 {m.terms.length}개 있음. 하나 선택
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {m.terms.map((t) => (
                       <Chip key={t.term} onClick={() => showTerm(t)} testid={`chip-candidate-${t.term}`}>
@@ -194,7 +194,7 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
                 </div>
               ) : (
                 <div key={m.id} data-testid="answer-none" className="rounded-lg rounded-bl-sm border border-border bg-background px-3 py-2.5 text-[13px] leading-relaxed">
-                  "{m.query}"는 사전에 등록되지 않은 용어입니다. 다른 표현이나 영문 약어로 다시 찾아보세요. 아래 목록에 적어 두었으니 담당자에게 추가를 요청할 수 있습니다.
+                  "{m.query}"는 사전에 없는 용어. 다른 표현이나 영문 약어로 재검색. 아래 목록에 기록해 두었으니 담당자에게 추가 요청 가능
                 </div>
               ),
             )}
@@ -202,7 +202,7 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
             {missing.length > 0 && (
               <div className="rounded-md border border-dashed border-border px-3 py-2 text-xs text-muted-foreground" data-testid="list-missing">
                 <span className="font-semibold text-foreground">이번에 찾지 못한 단어</span> {missing.join(", ")}
-                <div className="mt-0.5">이 목록은 화면을 닫으면 사라집니다.</div>
+                <div className="mt-0.5">이 목록은 화면을 닫으면 사라짐</div>
               </div>
             )}
           </div>
