@@ -1,7 +1,7 @@
 import { Route, Router, Switch, Link, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { GlossaryProvider } from "@/components/glossary";
-import { AS_OF, ISSUE } from "@/data/content";
+import { AS_OF, ISSUE, UPDATED } from "@/data/content";
 import MapPage from "@/pages/MapPage";
 import OwnershipPage from "@/pages/OwnershipPage";
 import ComparePage from "@/pages/ComparePage";
@@ -40,10 +40,10 @@ function Shell() {
         <div className="flex flex-wrap items-center gap-x-4 px-4 pt-2.5 lg:flex-nowrap lg:pr-36 lg:pt-0">
           <Link href="/" className="flex items-center gap-2.5 py-1 lg:py-3" data-testid="link-home">
             <Logo />
-            <span className="text-[15px] font-semibold leading-tight">HKMC 글로벌 거점 대시보드</span>
+            <span className="whitespace-nowrap text-[15px] font-semibold leading-tight">HKMC 글로벌 거점 대시보드</span>
           </Link>
-          <span className="hidden rounded border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground min-[480px]:inline-block">{ISSUE}</span>
-          <span className="num ml-auto hidden text-xs text-muted-foreground lg:order-last lg:block">기준일 {AS_OF}</span>
+          <span className="hidden whitespace-nowrap rounded border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground min-[480px]:inline-block">{ISSUE}</span>
+          <span className="num ml-auto hidden whitespace-nowrap text-xs text-muted-foreground xl:order-last xl:block" title={`조사 기준일 ${AS_OF}. 판매 실적과 지역 지표는 ${UPDATED} 추가 조사`} data-testid="text-asof">기준일 {AS_OF} · 판매·지역 지표 {UPDATED}</span>
           <nav aria-label="주요 메뉴" className="-mx-4 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-3 lg:mx-0 lg:ml-2 lg:w-auto lg:px-0" style={{ scrollbarWidth: "none" }}>
             {TABS.map((t) => (
               <Link

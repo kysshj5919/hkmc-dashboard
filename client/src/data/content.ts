@@ -1,5 +1,7 @@
 // 조사 기준일 2026-11-24. 모든 수치는 hkmc-global-us-research.md(2026년 11월호)에서 옮김
 export const AS_OF = "2026-11-24";
+// 판매 실적과 지역 지표를 추가로 조사한 날
+export const UPDATED = "2026-12-07";
 export const ISSUE = "2026년 11월호 · 미국";
 
 export type Src = string[];
