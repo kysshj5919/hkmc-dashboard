@@ -43,6 +43,7 @@ import { G } from "@/components/glossary";
 import { ScopeSwitch, useScope } from "@/lib/scope";
 import { fmt } from "@/lib/geo";
 import { cn } from "@/lib/utils";
+import CompareIndia from "@/pages/CompareIndia";
 
 const WAGE_COLOR = {
   "회사 공고": "var(--k-plant)",
@@ -74,7 +75,7 @@ function WorldView() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel
           title="글로벌 생산 거점 14곳 (2025년)"
-          desc="막대는 생산실적, 세로선은 관리기준 생산능력. 주황색은 미국 공장"
+          desc="막대는 생산실적, 세로선은 관리기준 생산능력. 주황색은 조사국(미국·인도) 공장"
         >
           <ul className="space-y-2.5" data-testid="list-plants">
             {PLANTS.map((p) => (
@@ -1312,10 +1313,11 @@ function UsView() {
   );
 }
 
-const LEAD = {
+const LEAD: Record<string, string> = {
   world:
     "세계 공통 자료. 전 세계 생산 거점의 생산 규모와 가동률, 권역별 생산·판매, 거점 수 비교",
-  us: "이번 달 조사국 미국. 거점 전체, 생산, 판매, 지역 지표, 임금, 주별 비용·제도 순으로 정리",
+  us: "조사국 미국. 거점 전체, 생산, 판매, 지역 지표, 임금, 주별 비용·제도 순으로 정리",
+  in: "조사국 인도. 거점 전체, 생산, 판매, 주 단위 지표, 임금, 주별 비용·제도 순으로 정리",
 };
 
 export default function ComparePage() {
@@ -1323,7 +1325,7 @@ export default function ComparePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 pb-10">
       <PageHead title="거점 비교" lead={LEAD[scope]} right={<ScopeSwitch />} />
-      {scope === "world" ? <WorldView /> : <UsView />}
+      {scope === "world" ? <WorldView /> : scope === "in" ? <CompareIndia /> : <UsView />}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CircleAlert } from "lucide-react";
 import { ENTITIES, JV_LABEL, type Entity, type JvType } from "@/data/content";
 import { Chip, Diff, HoverPop, PageHead, Panel, SrcLinks } from "@/components/bits";
-import { ScopeSwitch, useScope } from "@/lib/scope";
+import { ScopeSwitch, useScope, type Scope } from "@/lib/scope";
 import { G } from "@/components/glossary";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +43,12 @@ function OwnBar({ e }: { e: Entity }) {
 }
 
 type Card = { t: string; v: string; d: string; src: string[]; diff?: string };
-const CARDS: Record<"world" | "us", Card[]> = {
+const CARDS: Record<Scope, Card[]> = {
+  in: [
+    { t: "인도 완성차 법인", v: "2곳 모두 그룹 단독 지배", d: "HMIL은 현대차 82.50%, Kia India는 기아 99.99%. 인도 기업과의 합작 아님", src: ["C_SHP", "KIA_AR"] },
+    { t: "현지 상장 법인", v: "HMIL 82.50%", d: "인도 증시 상장사. 나머지 17.50%는 일반 주주(시장 유통)", src: ["C_SHP"] },
+    { t: "전담 투자 법인", v: "설립 예정 · 구조 미공개", d: "2026~2032년 155억 달러 투자를 맡을 법인. 명칭과 지분은 회사가 아직 공개하지 않음", src: ["C_INV"] },
+  ],
   us: [
     { t: "미국 완성차 생산법인", v: "3곳 모두 그룹 내부 지분", d: "HMMA는 HMA 100%, 기아 조지아는 Kia America 100%", src: ["HMC_AR", "KIA_AR"] },
     { t: "그룹 내 합작", v: "메타플랜트 60 : 40", d: "HMA 60%와 기아 측 40%. 현대캐피탈 아메리카는 HMA 80%와 기아 20%", src: ["HMC_AR", "KIA_AR"] },
@@ -52,10 +57,16 @@ const CARDS: Record<"world" | "us", Card[]> = {
   world: [
     { t: "현지 기업과 합작한 공장", v: "중국 · 베트남", d: "북경현대 50%, 강소열달기아 50%, 베트남 HTMV 50%", src: ["HMC_AR", "KIA_AR"] },
     { t: "현대차의 기아 지분", v: "35.17%", d: "현대차가 기아의 최대주주. 두 회사 모두 한국 상장사", src: ["HMC_AR"], diff: "kia-stake" },
-    { t: "현지 상장 법인", v: "인도 HMI 82.5%", d: "현대차 인도법인은 현지 증시 상장사. 나머지 지분은 시장 유통", src: ["HMC_AR"] },
+    { t: "현지 상장 법인", v: "인도 HMIL 82.5%", d: "현대차 인도법인은 현지 증시 상장사. 나머지 지분은 시장 유통", src: ["C_SHP"] },
   ],
 };
-const NOTES: Record<"world" | "us", string[]> = {
+const NOTES: Record<Scope, string[]> = {
+  in: [
+    "HMIL 지분율은 인도 증시 주주 구성 공시(2026-03-31) 기준, Kia India는 기아 2025 사업보고서 기준",
+    "HMIL은 상장사라 일반 주주가 있지만 인도 기업과 세운 합작 법인은 아님",
+    "막대의 빗금은 공시에서 나머지 주주나 지분율을 확인하지 못한 부분",
+    "계열 부품·서비스사(현대모비스, 현대트랜시스 등)의 인도 법인은 조사 범위 밖",
+  ],
   us: [
     "지분율은 2025 사업보고서 기준. HL-GA는 2024-12-31 기준 감사보고서, 루이지애나 제철소는 2026년 1월 출자 개시 기준",
     "막대의 빗금은 공시에서 나머지 주주를 확인하지 못한 부분",
@@ -67,15 +78,16 @@ const NOTES: Record<"world" | "us", string[]> = {
     "막대의 빗금은 공시에서 나머지 주주를 확인하지 못한 부분",
   ],
 };
-const LEAD: Record<"world" | "us", string> = {
+const LEAD: Record<Scope, string> = {
+  in: "인도 법인별 주주와 지분율, 합작 여부 정리. 완성차 법인 2곳은 모두 그룹이 단독 지배",
   us: "미국 법인별 주주와 지분율, 합작 여부 정리. 완성차 생산법인 3곳은 모두 그룹 내부 지분",
-  world: "미국 외 법인별 주주와 지분율, 현지 합작 여부 정리. 현지 기업과 합작한 완성차 공장은 중국과 베트남",
+  world: "조사국 외 법인별 주주와 지분율, 현지 합작 여부 정리. 현지 기업과 합작한 완성차 공장은 중국과 베트남",
 };
 
 export default function OwnershipPage() {
   const { scope } = useScope();
   const [jv, setJv] = useState<JvType | "all">("all");
-  const scoped = useMemo(() => ENTITIES.filter((e) => (scope === "us") === e.us), [scope]);
+  const scoped = useMemo(() => ENTITIES.filter((e) => (scope === "us" ? e.us : scope === "in" ? e.country === "인도" : !e.us && !e.only)), [scope]);
   const rows = useMemo(() => scoped.filter((e) => jv === "all" || e.jv === jv), [scoped, jv]);
   const counts = (Object.keys(JV_LABEL) as JvType[]).map((k) => ({ k, n: scoped.filter((e) => e.jv === k).length }));
 

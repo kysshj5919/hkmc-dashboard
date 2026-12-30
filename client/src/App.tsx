@@ -1,7 +1,8 @@
 import { Route, Router, Switch, Link, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { GlossaryProvider } from "@/components/glossary";
-import { AS_OF, ISSUE, UPDATED } from "@/data/content";
+import { AS_OF } from "@/data/content";
+import { IN_AS_OF } from "@/data/india";
 import MapPage from "@/pages/MapPage";
 import OwnershipPage from "@/pages/OwnershipPage";
 import ComparePage from "@/pages/ComparePage";
@@ -42,8 +43,8 @@ function Shell() {
             <Logo />
             <span className="whitespace-nowrap text-[15px] font-semibold leading-tight">HKMC 글로벌 거점 대시보드</span>
           </Link>
-          <span className="hidden whitespace-nowrap rounded border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground min-[480px]:inline-block">{ISSUE}</span>
-          <span className="num ml-auto hidden whitespace-nowrap text-xs text-muted-foreground xl:order-last xl:block" title={`조사 기준일 ${AS_OF}. 판매 실적과 지역 지표는 ${UPDATED} 추가 조사`} data-testid="text-asof">기준일 {AS_OF} · 판매·지역 지표 {UPDATED}</span>
+          <span className="hidden whitespace-nowrap rounded border border-border px-1.5 py-0.5 text-xs font-medium text-muted-foreground min-[480px]:inline-block">조사국 미국 · 인도</span>
+          <span className="num ml-auto hidden whitespace-nowrap text-xs text-muted-foreground xl:order-last xl:block" title="나라별 조사 기준일" data-testid="text-asof">기준일 미국 {AS_OF} · 인도 {IN_AS_OF}</span>
           <nav aria-label="주요 메뉴" className="-mx-4 flex w-[calc(100%+2rem)] gap-1 overflow-x-auto px-3 lg:mx-0 lg:ml-2 lg:w-auto lg:px-0" style={{ scrollbarWidth: "none" }}>
             {TABS.map((t) => (
               <Link

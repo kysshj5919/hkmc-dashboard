@@ -53,12 +53,12 @@ const out: string[] = [];
 const P = (...lines: string[]) => out.push(...lines, "");
 
 /* ---------- 머리말 ---------- */
-P(`# HKMC 글로벌 거점 및 미국 사업환경 조사 (${C.ISSUE.replace(" · ", ": ")})`);
+P("# HKMC 글로벌 거점 및 미국 사업환경 조사");
 P(
   `- 조사 기준일: ${C.AS_OF} (자료 허용 범위: 2023-11-24 이후 발행·갱신분). 판매 실적과 지역 지표는 ${C.UPDATED} 추가 조사분`,
   "- 용도: (주)용산 실무자용 대시보드의 내용 원본. 대시보드와 같은 데이터에서 만들어 수치가 동일",
   "- 출처 원칙: KOTRA 우선, 그다음 회사 공시·공식 보도자료, 미국 정부·주정부 통계. 블로그·유튜브·SNS·위키·언론 기사 미사용",
-  "- 구성 원칙: 세계 공통 자료(2~3장)와 이번 달 조사국 미국(4~6장)을 구분",
+  "- 구성 원칙: 세계 공통 자료(2~3장)와 조사국 미국(4~6장)을 구분. 인도 상세는 별도 문서(hkmc-india-research.md)",
   "- 표기 규칙",
   '  - "미공개"·"비공개": 회사나 기관이 공개하지 않은 값',
   '  - "미확인": 이번 조사에서 1차 자료로 확인하지 못한 값',
@@ -187,7 +187,7 @@ const holders = (e: C.Entity) => e.holders.map((h) => `${h.name} ${h.pct === nul
 const entTable = (us: boolean) =>
   table(
     ["법인", "국가·사업", "합작 여부", "주주와 지분율", "비고", "출처"],
-    C.ENTITIES.filter((e) => e.us === us).map((e) => [`${e.name}${e.ko ? ` (${e.ko})` : ""}`, `${e.country} · ${e.biz}`, C.JV_LABEL[e.jv], holders(e), e.note ?? "", e.src.map(link).join(", ")]),
+    C.ENTITIES.filter((e) => e.us === us && !e.only).map((e) => [`${e.name}${e.ko ? ` (${e.ko})` : ""}`, `${e.country} · ${e.biz}`, C.JV_LABEL[e.jv], holders(e), e.note ?? "", e.src.map(link).join(", ")]),
   );
 P("## 3. 법인 지분 구조");
 P("### 3.1 미국 법인");
@@ -206,7 +206,7 @@ P(
 P("---");
 
 /* ---------- 4. 미국 ---------- */
-P("## 4. 미국 상세 (이번 달 조사국)");
+P("## 4. 미국 상세 (조사국)");
 P("### 4.1 미국 거점 전체");
 P(
   table(
@@ -447,14 +447,16 @@ P("---");
 
 /* ---------- 9. 출처 ---------- */
 P("## 9. 출처 목록");
-const SCOPE_LABEL: Record<string, string> = { world: "세계", us: "미국", both: "세계·미국" };
+const SCOPE_LABEL: Record<string, string> = { world: "세계", us: "미국", in: "인도", both: "세계·미국" };
+// 인도 조사 전용 출처는 이 문서에서 실제로 인용한 것만 싣는다
+const listed = Object.entries(SOURCES).filter(([k, s]) => s.scope !== "in" || used.has(k));
 for (const g of ["KOTRA", "회사 공시·공식 자료", "정부·공공기관"]) {
-  const items = Object.values(SOURCES).filter((s) => s.group === g);
+  const items = listed.map(([, s]) => s).filter((s) => s.group === g);
   P(`### ${g} (${items.length}건)`);
   P(...items.map((s) => `- [${s.title.replace(/[[\]]/g, "")}](${s.url}) · ${SCOPE_LABEL[s.scope] ?? s.scope}`));
 }
 
-P(...Object.entries(SOURCES).map(([k, s]) => `[${k}]: ${s.url}`));
+P(...listed.map(([k, s]) => `[${k}]: ${s.url}`));
 
 const md = out.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
 fs.mkdirSync(path.join(root, "docs"), { recursive: true });
@@ -470,6 +472,6 @@ const csv =
   "\r\n";
 fs.writeFileSync(path.join(root, "docs/hkmc-glossary.csv"), csv);
 
-const unused = Object.keys(SOURCES).filter((k) => !used.has(k));
-console.log(`보고서 ${md.split("\n").length}줄, 용어 ${GLOSSARY.length}개, 출처 ${Object.keys(SOURCES).length}건 (본문 인용 ${used.size}건)`);
+const unused = listed.map(([k]) => k).filter((k) => !used.has(k));
+console.log(`보고서 ${md.split("\n").length}줄, 용어 ${GLOSSARY.length}개, 출처 ${listed.length}건 (본문 인용 ${used.size}건)`);
 if (unused.length) console.log("본문에서 인용하지 않은 출처:", unused.join(", "));

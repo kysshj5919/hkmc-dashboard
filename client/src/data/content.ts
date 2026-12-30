@@ -1,8 +1,8 @@
-// 조사 기준일 2026-11-24. 모든 수치는 hkmc-global-us-research.md(2026년 11월호)에서 옮김
+// 세계 공통·미국 조사 기준일 2026-11-24. 수치는 docs/hkmc-global-us-research.md에서 옮김. 인도는 data/india.ts
+import { IN_PINS } from "./india";
 export const AS_OF = "2026-11-24";
 // 판매 실적과 지역 지표를 추가로 조사한 날
 export const UPDATED = "2026-12-07";
-export const ISSUE = "2026년 11월호 · 미국";
 
 export type Src = string[];
 export type Fact = { label: string; value: string; note?: string; src?: Src; /** 자료끼리 값이 다른 항목(DIFFS의 키) */ diff?: string };
@@ -14,7 +14,7 @@ export type PinKind = "plant" | "material" | "hq" | "rd" | "ours" | "country";
 
 export type Pin = {
   id: string;
-  level: "world" | "us";
+  level: "world" | "us" | "in";
   kind: PinKind;
   name: string;
   short: string;
@@ -33,6 +33,10 @@ export type Pin = {
   models?: Model[];
   modelSrc?: Src;
   regionId?: string;
+  /** 인도 핀: 주 단위 지표(IN_STATES의 id) */
+  stateId?: string;
+  /** 인도 핀: 해당 브랜드의 인도 판매를 상세 패널에 표시 */
+  inSales?: "현대" | "기아";
   /** 판매 본부 핀: 해당 브랜드의 미국 판매를 상세 패널에 표시 */
   sales?: "현대" | "기아";
   sections: Section[];
@@ -113,7 +117,7 @@ export type PlantRow = { diff?: string; id: string; co: "현대차" | "기아" |
 export const PLANTS: PlantRow[] = [
   { id: "SITE-KR-01", co: "현대차", entity: "현대자동차", country: "한국", city: "울산·아산·전주", capacity: 1808000, actual: 1846837, util: 102.1 },
   { id: "SITE-KR-02", co: "기아", entity: "기아", country: "한국", city: "광명·화성·광주, 서산 위탁", capacity: 1596000, actual: 1597342, util: 100.1 },
-  { id: "SITE-IN-01", co: "현대차", entity: "HMI", country: "인도", capacity: 820000, actual: 772830, util: 94.2 },
+  { id: "SITE-IN-01", co: "현대차", entity: "HMIL", country: "인도", capacity: 824000, actual: 772830, util: 93.8, diff: "hmil-cap" },
   { id: "SITE-IN-02", co: "기아", entity: "Kia India", country: "인도", capacity: 431000, actual: 314100, util: 72.9 },
   { id: "SITE-MX-01", co: "기아", entity: "Kia Mexico", country: "멕시코", city: "누에보레온 페스케리아", capacity: 400000, actual: 288100, util: 72.0 },
   { id: "SITE-US-01", co: "현대차", entity: "HMMA", country: "미국", city: "앨라배마 몽고메리", capacity: 360000, actual: 362000, util: 100.6, us: true, diff: "hmma-cap" },
@@ -141,7 +145,7 @@ export const REGION_COUNTS = [
 export type JvType = "solo" | "intra" | "external" | "unknown";
 export const JV_LABEL: Record<JvType, string> = { solo: "그룹 단독", intra: "그룹 내 합작", external: "외부 합작", unknown: "미확인 포함" };
 export type Holder = { name: string; pct: number | null; out?: boolean; unknown?: boolean };
-export type Entity = { id: string; name: string; ko?: string; biz: string; country: string; us: boolean; jv: JvType; holders: Holder[]; note?: string; src: Src; diff?: string };
+export type Entity = { id: string; name: string; ko?: string; biz: string; country: string; us: boolean; /** 조사국 화면에만 보이는 법인 */ only?: "in"; jv: JvType; holders: Holder[]; note?: string; src: Src; diff?: string };
 const AR: Src = ["HMC_AR", "KIA_AR"];
 export const ENTITIES: Entity[] = [
   { id: "ENT-US-02", name: "Hyundai Motor Manufacturing Alabama (HMMA)", biz: "완성차 제조", country: "미국", us: true, jv: "solo", holders: [{ name: "HMA", pct: 100 }], src: AR },
@@ -166,8 +170,11 @@ export const ENTITIES: Entity[] = [
   { id: "ENT-CN-03", name: "강소열달기아 (KCN)", biz: "완성차 제조", country: "중국", us: false, jv: "external", holders: [{ name: "기아", pct: 50 }, { name: "현지 기업", pct: 50, out: true }], note: "현지 기업과 합작", src: ["KIA_AR"] },
   { id: "ENT-CN-02", name: "Hyundai Motor Group China (HMGC)", biz: "투자 지주", country: "중국", us: false, jv: "unknown", holders: [{ name: "현대차", pct: 60 }, { name: "미확인", pct: 40, unknown: true }], src: ["HMC_AR"] },
   { id: "ENT-VN-01", name: "Hyundai Thanh Cong Vietnam (HTMV)", biz: "완성차 제조", country: "베트남", us: false, jv: "external", holders: [{ name: "현대차", pct: 50 }, { name: "탄콩(현지 기업)", pct: 50, out: true }], note: "현지 기업과 합작", src: ["HMC_AR"] },
-  { id: "ENT-IN-01", name: "Hyundai Motor India (HMI)", biz: "완성차 제조·판매", country: "인도", us: false, jv: "solo", holders: [{ name: "현대차", pct: 82.5 }, { name: "일반 주주(현지 상장)", pct: 17.5, out: true }], note: "현지 상장", src: ["HMC_AR"] },
-  { id: "ENT-IN-02", name: "Kia India", biz: "완성차 제조", country: "인도", us: false, jv: "solo", holders: [{ name: "기아", pct: 99.99 }], src: ["KIA_AR"] },
+  { id: "ENT-IN-01", name: "Hyundai Motor India Ltd. (HMIL)", biz: "완성차 제조·판매", country: "인도", us: false, jv: "solo", holders: [{ name: "현대차", pct: 82.5 }, { name: "일반 주주(인도 증시 상장)", pct: 17.5, out: true }], note: "인도 증시 상장 · 현대차 보유 670,346,400주 · 인도 기업과의 합작 아님", src: ["C_SHP"] },
+  { id: "ENT-IN-02", name: "Kia India Pvt. Ltd.", biz: "완성차 제조·판매", country: "인도", us: false, jv: "solo", holders: [{ name: "기아", pct: 99.99 }], note: "인도 기업과의 합작 아님", src: ["KIA_AR"] },
+  { id: "ENT-IN-03", name: "Hyundai Motor India Engineering Pvt. Ltd. (HMIE)", ko: "인도기술연구소", biz: "연구개발", country: "인도", us: false, only: "in", jv: "solo", holders: [{ name: "HMIL", pct: 100 }], src: ["HMC_AR"] },
+  { id: "ENT-IN-04", name: "Hyundai India Insurance Broking Pvt. Ltd.", biz: "보험 중개", country: "인도", us: false, only: "in", jv: "unknown", holders: [{ name: "HMIL · 지분율 미확인", pct: null, unknown: true }], note: "HMIL 자회사로 공시. 지분율은 확인 못함", src: ["C_BOARD"] },
+  { id: "ENT-IN-05", name: "FPEL TN Wind Farm Pvt. Ltd.", biz: "풍력 발전(전력 조달용)", country: "인도", us: false, only: "in", jv: "external", holders: [{ name: "HMIL", pct: 26.49 }, { name: "나머지 주주 미확인", pct: 73.51, unknown: true }], note: "소수 지분 투자", src: ["C_BOARD"] },
   { id: "ENT-TR-01", name: "Hyundai Motor Türkiye (HMTR)", biz: "완성차 제조", country: "튀르키예", us: false, jv: "solo", holders: [{ name: "현대차", pct: 97 }, { name: "미확인", pct: 3, unknown: true }], src: ["HMC_AR"] },
   { id: "ENT-CZ-01", name: "Hyundai Motor Manufacturing Czech (HMMC)", biz: "완성차 제조", country: "체코", us: false, jv: "solo", holders: [{ name: "현대차", pct: 100 }], src: ["HMC_AR"] },
   { id: "ENT-SK-01", name: "Kia Slovakia", biz: "완성차 제조", country: "슬로바키아", us: false, jv: "solo", holders: [{ name: "기아", pct: 100 }], src: ["KIA_AR"] },
@@ -460,12 +467,12 @@ export const UNPINNED = [
 /* ---------------- 핀: 세계 ---------------- */
 const prodFact = (id: string): Fact => {
   const p = PLANTS.find((x) => x.id === id)!;
-  return { label: `${p.entity}${p.city ? " · " + p.city : ""}`, value: `${p.actual.toLocaleString()}대`, note: `능력 ${p.capacity.toLocaleString()}대 · 가동률 ${p.util.toFixed(1)}%`, src: [p.co === "기아" ? "KIA_AR" : "HMC_AR"] };
+  return { label: `${p.entity}${p.city ? " · " + p.city : ""}`, value: `${p.actual.toLocaleString()}대`, note: `능력 ${p.capacity.toLocaleString()}대 · 가동률 ${p.util.toFixed(1)}%`, src: [p.co === "기아" ? "KIA_AR" : "HMC_AR"], diff: p.diff };
 };
 const CAP_NOTE = "수도 위치에 표시한 국가 단위 핀임. 공장의 도시 위치는 해당 국가를 조사하는 달에 확정함";
 const COUNTRY_PINS: Pin[] = [
   {
-    id: "C-US", level: "world", kind: "country", name: "미국", short: "미국", place: "이번 달 상세 조사 국가", group: "북미", lat: 36.5, lng: -92, flyAlt: 0.8,
+    id: "C-US", level: "world", kind: "country", name: "미국", short: "미국", place: "상세 조사 국가", group: "북미", lat: 36.5, lng: -92, flyAlt: 0.8,
     summary: "완성차 공장 3곳(앨라배마 1, 조지아 2)과 본부·연구개발 거점이 있음. 미국 지도에서 도시별로 볼 수 있음",
     kpis: [
       { label: "2025년 3개 공장 생산", value: "782,320대", src: ["HMC_AR", "KIA_AR"] },
@@ -495,15 +502,25 @@ const COUNTRY_PINS: Pin[] = [
     ],
   },
   {
-    id: "C-IN", level: "world", kind: "country", name: "인도", short: "인도", place: "국가 단위 표시", group: "인도·중동·아프리카", lat: 28.61, lng: 77.21, flyAlt: 1.1,
-    summary: "한국 다음으로 큰 생산 국가임. 현대차 인도법인은 현지 증시에 상장돼 있음",
+    id: "C-IN", level: "world", kind: "country", name: "인도", short: "인도", place: "상세 조사 국가", group: "인도·중동·아프리카", lat: 21.5, lng: 78.5, flyAlt: 0.9,
+    summary: "완성차 공장 3곳(타밀나두, 마하라슈트라, 안드라프라데시)과 본사 사무소·연구개발 거점이 있음. 인도 지도에서 주·도시별로 볼 수 있음",
+    kpis: [
+      { label: "인도 내 그룹 생산능력", value: "연 142만 5천 대", note: "현대 첸나이 82.4만 + 푸네 17만 + 기아 43.1만", src: ["C_BOARD", "C_PUNE", "KIA_AR"], diff: "hmil-cap" },
+      { label: "현대 2026년 1~11월 판매", value: "758,128대", note: "내수 586,373 + 수출 171,755 · +8.3%", src: ["X_HMC26"] },
+      { label: "생산법인 소유", value: "현대차 82.50% · 기아 99.99%", note: "인도 기업과의 합작 아님", src: ["C_SHP", "KIA_AR"] },
+      { label: "2026~2032년 투자 계획", value: "155억 달러", note: "전담 투자 법인 설립 예정", src: ["C_INV"] },
+    ],
     sections: [
       { title: "2025년 생산", facts: [prodFact("SITE-IN-01"), prodFact("SITE-IN-02")] },
-      { title: "지분", facts: [
-        { label: "Hyundai Motor India", value: "현대차 82.50%", note: "현지 상장, 나머지는 일반 주주", src: ["HMC_AR"] },
-        { label: "Kia India", value: "기아 99.99%", src: ["KIA_AR"] },
+      { title: "최근 변화", bullets: [
+        { text: "현대 푸네 공장이 2025년 10월 생산을 시작해 2026-10-14 개소. 연 17만 대에서 2030년 32만 대로 증설 계획", src: ["C_PUNE"] },
+        { text: "기아 제2공장(연 20만 대, 2030년 초 생산) 발표", src: ["C_KIA2"] },
+        { text: "텔랑가나주 자히라바드 신규 R&D 센터 2026-12-09 착공", src: ["C_RND"] },
       ] },
-      { title: "표시 기준", bullets: [{ text: CAP_NOTE }] },
+      { title: "표시 기준", bullets: [
+        { text: "세계 화면은 국가 단위 핀 1개. 공장·본사·연구개발 거점은 인도 지도에서 주·도시 단위로 표시" },
+        { text: "2025년 생산표에는 첸나이와 기아 공장만 포함. 푸네 공장은 2025년 10월 생산 시작이라 연간 값 없음" },
+      ] },
     ],
   },
   {
@@ -756,39 +773,6 @@ export const WORLD_SITE_PINS: Pin[] = [
       { title: "표시 기준", bullets: [{ text: CITY_NOTE }] },
     ],
   },
-  /* 인도 */
-  {
-    id: "HQ-IN-GURUGRAM", level: "world", kind: "hq", name: "현대차 인도법인 구루그람 사무소 · 기아 인디아", short: "구루그람", place: "인도 하리아나주 구루그람", country: "인도", group: "인도·중동·아프리카", lat: 28.467, lng: 77.066, flyAlt: 0.06,
-    summary: "현대차 인도법인의 사무소가 있는 도시임. 기아 인디아의 권역본부도 이 도시로 안내돼 있음. 두 회사의 공장은 다른 주에 있음",
-    sections: [
-      { title: "기본 정보", facts: [
-        { label: "Hyundai Motor India", value: "Plot C-11, City Center, Sector 29, Gurugram", src: ["HMC_NET"] },
-        { label: "현대차 지분", value: "82.50%", note: "현지 상장", src: ["HMC_AR"] },
-        { label: "기아 인디아", value: "구루그람(구르가온)", note: "채용 사이트 안내 기준, 주소 미확인", src: ["KIA_NET"] },
-      ] },
-      { title: "표시 기준", bullets: [{ text: NET_NOTE }, { text: KIA_NET_NOTE }, { text: CITY_NOTE }] },
-    ],
-  },
-  {
-    id: "RD-IN-HYDERABAD", level: "world", kind: "rd", name: "인도기술연구소 (HMIE) · 기아 디자인 인디아", short: "인도기술연구소", place: "인도 텔랑가나주 하이데라바드", country: "인도", group: "인도·중동·아프리카", lat: 17.4474, lng: 78.3762, flyAlt: 0.3,
-    summary: "인도와 아세안 시장용 소형차 개발을 맡는 연구개발 거점임",
-    kpis: [
-      { label: "설립", value: "2006년", note: "남양연구소 지원 조직으로 출발", src: ["J_IN"] },
-      { label: "지분", value: "현대차 인도법인 100%", note: "HMIE", src: ["HMC_AR"] },
-    ],
-    sections: [
-      { title: "기본 정보", facts: [
-        { label: "주소", value: "Opp. Hi-Tech City Railway Station, Hyderabad", src: ["HMC_NET"] },
-        { label: "기아 디자인", value: "Kia Design India", note: "디지털 모델링, 화면·사용성 연구", src: ["KIA_DESIGN"] },
-      ] },
-      { title: "역할과 계획", bullets: [
-        { text: "크레타, 베뉴, 쏘넷, 시로스, 엑스터 등 인도 전략 모델의 현지화 개발에 참여했음", src: ["J_IN"] },
-        { text: "2028년 인도에 차량시험장과 파일럿센터를 갖춘 신흥시장 통합 연구개발 허브를 세울 계획임. 위치는 미확인임", src: ["J_IN"] },
-        { text: NET_NOTE },
-        { text: CITY_NOTE },
-      ] },
-    ],
-  },
   /* 일본 */
   {
     id: "RD-JP-YOKOHAMA", level: "world", kind: "rd", name: "일본기술연구소 · Hyundai Mobility Japan", short: "일본기술연구소", place: "일본 가나가와현 요코하마", country: "일본", group: "아시아태평양", lat: 35.4575, lng: 139.6325, flyAlt: 0.3,
@@ -866,7 +850,8 @@ export const SITE_COUNTRIES: { iso: string; name: string; lat: number; lng: numb
   { iso: "458", name: "말레이시아", lat: 3.5, lng: 102.0, alt: 0.3, label: [3.15, 101.7], side: "top" },
 ];
 
-export const ALL_PINS: Pin[] = [...US_PINS, ...WORLD_PINS];
+export { IN_PINS };
+export const ALL_PINS: Pin[] = [...US_PINS, ...IN_PINS, ...WORLD_PINS];
 export const HKMC_PLANT_IDS = ["SITE-US-01", "SITE-US-03", "SITE-US-02"];
 
 /* ---------------- 사업환경 ---------------- */
@@ -988,7 +973,7 @@ export const KIA_MARKETS: Fact[] = [
   { label: "서유럽", value: "50만 8천 대", note: "소매 · −4.1%", src: ["KIA_AR"] },
   { label: "인도", value: "28만 대", note: "소매 · +14% 이상", src: ["KIA_AR"] },
   { label: "중국", value: "8만 1천 대", note: "도매 · +4.2%", src: ["KIA_AR"] },
-  { label: "2026년 목표", value: "335만 대", note: "도매 · 미국 92만, 한국 57만, 서유럽 56만, 인도 30만", src: ["KIA_AR"] },
+  { label: "2026년 목표", value: "335만 대", note: "도매 · 미국 92만, 한국 57만, 서유럽 56만, 인도 30만(2026-10에 33만으로 상향)", src: ["KIA_AR", "C_KIA3Q26"], diff: "kia-in-target" },
 ];
 
 /* ---------------- 자료끼리 값이 다른 항목 (말풍선) ---------------- */
@@ -999,6 +984,9 @@ export const DIFFS: Record<string, Diff> = {
   "kiaga-cap": { title: "기아 조지아 생산능력", rows: [{ v: "347,000대", from: "사업보고서 관리기준" }, { v: "350,000대", from: "회사 보도자료" }], use: "사업보고서 값으로 가동률 계산", src: ["KIA_AR", "KIA_TELL"] },
   "hmgma-cap": { title: "메타플랜트 생산능력", rows: [{ v: "100,000대", from: "2025년 관리기준" }, { v: "300,000대", from: "1단계 설계능력" }], use: "정의가 다른 값. 가동률은 관리기준으로 계산", src: ["HMC_AR", "HMGMA_OPEN"] },
   "hmc-us-sales": { title: "현대차 2025년 미국 판매", rows: [{ v: "901,686대", from: "현대 미국법인 · 현대 브랜드 총판매" }, { v: "984,017대", from: "현대차 본사 · 제네시스 82,331대 포함" }], use: "집계 범위가 다른 값. 차종별 표는 현대 브랜드 기준", src: ["S_HMA25", "S_HMC25"] },
+  "hmil-cap": { title: "현대 첸나이 공장 생산능력", rows: [{ v: "824,000대", from: "HMIL 이사회 보고서 (2026-07)" }, { v: "820,000대 · 가동률 94.2%", from: "현대차 2025 사업보고서 관리기준" }], use: "현지 법인의 최신 공시값 사용. 가동률 93.8%는 2025년 생산 772,830대를 824,000대로 나눈 계산값", src: ["C_BOARD", "HMC_AR"] },
+  "kia-in-share": { title: "기아 2025년 인도 점유율", rows: [{ v: "6.1%", from: "2025년 4분기 실적 자료" }, { v: "6.3%", from: "2026 CEO 인베스터 데이" }], use: "집계 기준 차이. 원자료에 설명 없음. 실적 자료 값 사용", src: ["C_KIA4Q25", "C_KIACEO"] },
+  "kia-in-target": { title: "기아 2026년 인도 판매 목표", rows: [{ v: "30만 2천 대", from: "연초 제시 (2026-01)" }, { v: "33만 대", from: "3분기 실적 발표 (2026-10)" }], use: "연중 상향. 최신 값 33만 대 사용", src: ["C_KIA4Q25", "C_KIA3Q26"] },
   "kia-us-sales": { title: "기아 2025년 미국 판매", rows: [{ v: "852,155대 (총판매)", from: "기아 아메리카 보도자료" }, { v: "85만 2천 대 (소매 기준 표기)", from: "기아 사업보고서" }], use: "같은 수치에 기준 표기가 다름. 보도자료의 총판매 표기 사용", src: ["S_KIA25", "KIA_AR"] },
 };
 

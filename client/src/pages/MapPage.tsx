@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, Minus, Plus, RotateCcw } from "lucide-react";
 import { ALL_PINS, KIND_LABEL, type Fact, type PinKind } from "@/data/content";
-import { GlobeView, VIEWS, type GlobeHandle, type Level } from "@/components/GlobeView";
+import { GlobeView, HOME_VIEW, VIEWS, type GlobeHandle, type Level } from "@/components/GlobeView";
+import { IN_HEADLINE } from "@/data/india";
 import { DetailPanel } from "@/components/DetailPanel";
 import { SiteList } from "@/components/SiteList";
 import { Diff, KindDot, SrcLinks } from "@/components/bits";
@@ -22,13 +23,28 @@ const HEADLINE: Record<Level, Fact[]> = {
     { label: "메타플랜트 가동률", value: "65.3%", note: "2028년 총 50만 대 목표", src: ["HMC_AR", "CEO25"], diff: "hmgma-cap" },
     { label: "한국산 자동차·부품 관세", value: "15%", note: "북미 현지 조달 목표 80%(2030년)", src: ["TARIFF", "CEO26"] },
   ],
+  in: IN_HEADLINE,
 };
 const LEGEND: PinKind[] = ["ours", "plant", "material", "rd", "hq"];
-const US_VIEWS = [
-  { id: "southeast", label: "동남부" },
-  { id: "california", label: "캘리포니아" },
-  { id: "usAll", label: "미국 전체" },
-];
+const SHORTCUTS: Record<Level, { id: string; label: string }[]> = {
+  world: [],
+  us: [
+    { id: "southeast", label: "동남부" },
+    { id: "california", label: "캘리포니아" },
+    { id: "usAll", label: "미국 전체" },
+  ],
+  in: [
+    { id: "chennai", label: "첸나이 권역" },
+    { id: "pune", label: "푸네 권역" },
+    { id: "inSouth", label: "남부·서부" },
+    { id: "inAll", label: "인도 전체" },
+  ],
+};
+const FOOT: Record<Level, string> = {
+  world: "조사국 외 공장은 국가 단위, 본부·연구개발은 도시 단위 · 확대하면 이름 표시",
+  us: "핀 위치는 도시 단위 근사",
+  in: "핀 위치는 마을·산업단지 단위 근사 · 색칠한 곳은 거점이 있는 5개 주",
+};
 
 export default function MapPage({ active }: { active: boolean }) {
   const { scope, setScope, pendingPin, clearPendingPin } = useScope();
@@ -58,7 +74,7 @@ export default function MapPage({ active }: { active: boolean }) {
     shown.current = next;
     setLevel(next);
     setSelectedId((cur) => (ALL_PINS.find((p) => p.id === cur)?.level === next ? cur : null));
-    globe.current?.fly(next === "us" ? VIEWS.southeast : VIEWS.world, 1200);
+    globe.current?.fly(HOME_VIEW[next], 1200);
   }, [setLevel]);
 
   const autoLevel = useCallback((next: Level) => {
@@ -83,7 +99,7 @@ export default function MapPage({ active }: { active: boolean }) {
     if (shown.current !== level) {
       shown.current = level;
       setSelectedId((cur) => (ALL_PINS.find((p) => p.id === cur)?.level === level ? cur : null));
-      const t = window.setTimeout(() => globe.current?.fly(level === "us" ? VIEWS.southeast : VIEWS.world, 900), 60);
+      const t = window.setTimeout(() => globe.current?.fly(HOME_VIEW[level], 900), 60);
       return () => window.clearTimeout(t);
     }
   }, [active, level, pendingPin, clearPendingPin, select]);
@@ -120,18 +136,18 @@ export default function MapPage({ active }: { active: boolean }) {
       <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[240px_minmax(0,1fr)_360px] xl:grid-cols-[272px_minmax(0,1fr)_420px]">
         {/* 목록 */}
         <aside className="hidden min-h-0 border-r border-border bg-card lg:block">
-          <SiteList selectedId={selectedId} onSelect={select} />
+          <SiteList level={level} selectedId={selectedId} onSelect={select} />
         </aside>
 
         {/* 지구본 */}
         <div className="relative h-[62dvh] min-h-[380px] overflow-hidden lg:h-auto lg:min-h-0" style={{ background: "radial-gradient(ellipse at 50% 45%, #F6F8F7 0%, #E6ECEC 70%, #DDE5E6 100%)" }}>
-          <GlobeView ref={globe} level={level} selectedId={selectedId} active={active} onSelect={select} onAutoLevel={autoLevel} onRequestUS={() => changeLevel("us")} />
+          <GlobeView ref={globe} level={level} selectedId={selectedId} active={active} onSelect={select} onAutoLevel={autoLevel} onRequestLevel={changeLevel} />
 
           <div className="pointer-events-none absolute left-3 right-3 top-3 flex flex-wrap items-start gap-2">
             <ScopeSwitch onChange={changeLevel} className="pointer-events-auto" />
-            {level === "us" && (
-              <div role="group" aria-label="미국 지도 바로가기" className="pointer-events-auto flex rounded-md border border-border bg-card p-0.5 shadow-sm">
-                {US_VIEWS.map((v) => (
+            {SHORTCUTS[level].length > 0 && (
+              <div role="group" aria-label="지도 바로가기" className="pointer-events-auto flex rounded-md border border-border bg-card p-0.5 shadow-sm">
+                {SHORTCUTS[level].map((v) => (
                   <button key={v.id} type="button" onClick={() => globe.current?.fly(VIEWS[v.id], 1000)} data-testid={`button-view-${v.id}`} className="h-10 rounded px-3 text-[13px] font-medium hover-elevate">
                     {v.label}
                   </button>
@@ -153,8 +169,8 @@ export default function MapPage({ active }: { active: boolean }) {
 
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2">
             <ul className="pointer-events-auto flex flex-wrap gap-x-3 gap-y-1 rounded-md border border-border bg-card/95 px-2.5 py-1.5 text-xs shadow-sm" aria-label="범례">
-              {level === "us" ? (
-                LEGEND.map((k) => (
+              {level !== "world" ? (
+                LEGEND.filter((k) => level === "us" || k !== "material").map((k) => (
                   <li key={k} className="flex items-center gap-1.5">
                     <KindDot kind={k} size={14} /> {KIND_LABEL[k]}
                   </li>
@@ -165,7 +181,7 @@ export default function MapPage({ active }: { active: boolean }) {
                     <KindDot kind="country" size={14} /> 거점이 있는 국가
                   </li>
                   <li className="flex items-center gap-1.5">
-                    <span className="h-3.5 w-3.5 rounded-full border-2" style={{ borderColor: "var(--k-ours)" }} /> 이번 달 조사국
+                    <span className="h-3.5 w-3.5 rounded-full border-2" style={{ borderColor: "var(--k-ours)" }} /> 조사국
                   </li>
                   <li className="flex items-center gap-1.5">
                     <KindDot kind="hq" size={14} /> {KIND_LABEL.hq}
@@ -177,7 +193,7 @@ export default function MapPage({ active }: { active: boolean }) {
               )}
             </ul>
             <p className="rounded bg-card/85 px-2 py-1 text-xs text-muted-foreground">
-              {level === "us" ? "핀 위치는 도시 단위 근사" : "미국 외 공장은 국가 단위, 본부·연구개발은 도시 단위 · 확대하면 이름 표시"} · Boundaries: Natural Earth via world-atlas, U.S. Census Bureau via us-atlas
+              {FOOT[level]} · Boundaries: Natural Earth (world-atlas, admin-1), U.S. Census Bureau via us-atlas
             </p>
           </div>
         </div>
@@ -190,14 +206,14 @@ export default function MapPage({ active }: { active: boolean }) {
           </button>
           {listOpen && (
             <div className="h-[55dvh] border-t border-border">
-              <SiteList selectedId={selectedId} onSelect={select} />
+              <SiteList level={level} selectedId={selectedId} onSelect={select} />
             </div>
           )}
         </div>
 
         {/* 상세 */}
         <aside ref={detailRef} className="scroll-y min-h-0 scroll-mt-14 border-l border-border bg-card" aria-label="거점 상세 정보">
-          <DetailPanel level={level} selectedId={selectedId} onSelect={select} onClose={() => setSelectedId(null)} onOpenUS={() => changeLevel("us")} />
+          <DetailPanel level={level} selectedId={selectedId} onSelect={select} onClose={() => setSelectedId(null)} onOpenLevel={changeLevel} />
         </aside>
       </div>
     </div>

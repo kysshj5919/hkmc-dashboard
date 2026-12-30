@@ -14,7 +14,9 @@ const S = topo.feature(states, states.objects.states).features
 const want = { '13029': 'Bryan', '13285': 'Troup', '01101': 'Montgomery', '01081': 'Lee', '13035': 'Butts', '22005': 'Ascension' };
 const C = topo.feature(counties, counties.objects.counties).features.filter(f => want[f.id])
   .map(f => ({ type: 'Feature', properties: { kind: 'county', id: f.id, name: f.properties.name }, geometry: f.geometry }));
-const out = round({ countries: W, states: S, counties: C });
+// 인도 조사 대상 5개 주 경계: Natural Earth 1:50m admin-1에서 추린 파일
+const IN = rd('scripts/data/india-states.geojson').features;
+const out = round({ countries: W, states: S, counties: C, inStates: IN });
 fs.writeFileSync('client/src/data/geo.json', JSON.stringify(out));
 console.log(W.length, S.length, C.length, fs.statSync('client/src/data/geo.json').size);
 const cnt = g => JSON.stringify(g).length;

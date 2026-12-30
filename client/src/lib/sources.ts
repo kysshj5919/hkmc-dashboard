@@ -1,7 +1,7 @@
 import raw from "@/data/sources.json";
 
-export type SourceScope = "world" | "us" | "both";
-export type Source = { key: string; title: string; url: string; group: string; scope: SourceScope; short: string };
+export type SourceScope = "world" | "us" | "in" | "both";
+export type Source = { key: string; title: string; url: string; group: string; scope: SourceScope; /** 다른 범위에서도 쓰는 출처 */ also?: string[]; short: string };
 
 function shorten(title: string, group: string): string {
   if (group === "KOTRA") {
@@ -12,9 +12,9 @@ function shorten(title: string, group: string): string {
 }
 
 export const SOURCES: Record<string, Source> = Object.fromEntries(
-  Object.entries(raw as Record<string, { title: string; url: string; group: string; scope: SourceScope }>).map(([key, v]) => [
+  Object.entries(raw as Record<string, { title: string; url: string; group: string; scope: SourceScope; also?: string[]; short?: string }>).map(([key, v]) => [
     key,
-    { key, ...v, short: shorten(v.title, v.group) },
+    { key, ...v, short: v.short ?? shorten(v.title, v.group) },
   ]),
 );
 export const SOURCE_GROUPS = ["KOTRA", "회사 공시·공식 자료", "정부·공공기관"];

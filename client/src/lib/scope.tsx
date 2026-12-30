@@ -2,8 +2,12 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 
-/** 조사국 목록. 매달 조사국이 늘면 여기에 추가한다. */
-export const COUNTRIES = [{ id: "us", label: "미국" }] as const;
+/** 조사국 목록. 조사국이 늘면 여기에 추가한다. */
+export const COUNTRIES = [
+  { id: "us", label: "미국" },
+  { id: "in", label: "인도" },
+] as const;
+export const COUNTRY_LABEL: Record<CountryId, string> = { us: "미국", in: "인도" };
 export type CountryId = (typeof COUNTRIES)[number]["id"];
 export type Scope = "world" | CountryId;
 
